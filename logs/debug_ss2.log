@@ -1,0 +1,19 @@
+[2025-11-02 14:43:12] [INFO] src/file_manager.c:17 - File manager initialized with storage path: ./storage
+[2025-11-02 14:43:12] [INFO] src/storage_server.c:37 - Storage Server initialized
+[2025-11-02 14:43:12] [DEBUG] src/protocol.c:44 - Sent message type 101, size 65904 bytes
+[2025-11-02 14:43:12] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:43:12] [INFO] src/storage_server.c:163 - Registered with Name Server, assigned ID: 2
+[2025-11-02 14:43:12] [INFO] src/storage_server.c:89 - Client server socket created on port 8081
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/storage_server.c:175 - CREATE request: file=testdebug.txt
+[2025-11-02 14:43:31] [INFO] src/file_manager.c:212 - Created file: testdebug.txt by alice
+[2025-11-02 14:43:31] [INFO] src/storage_server.c:187 - File created: testdebug.txt
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/storage_server.c:563 - Client connected for file operation
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/storage_server.c:292 - WRITE request: file=testdebug.txt, sentence=0
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 201, size 65904 bytes
+[2025-11-02 14:43:31] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 14:43:31] [ERROR] src/storage_server.c:328 - Client disconnected during write

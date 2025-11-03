@@ -334,6 +334,15 @@ void cmd_write(char* filename, int sentence_num) {
             update_msg.word_index = word_idx;
             strncpy(update_msg.data, content, MAX_CONTENT_LEN - 1);
             send_message(ss_fd, &update_msg);
+            
+            // Wait for ACK after each word update
+            Message ack;
+            if (receive_message(ss_fd, &ack) < 0 || ack.error_code != SUCCESS) {
+                printf("Error updating word: %s\n", ack.error_code != SUCCESS ? 
+                       get_error_string(ack.error_code) : "Connection lost");
+                close(ss_fd);
+                return;
+            }
         } else {
             printf("Invalid format. Use: <word_index> <content>\n");
         }
@@ -421,6 +430,7 @@ void cmd_undo(char* filename) {
         return;
     }
     
+    // Request SS info from Name Server
     Message msg;
     init_message(&msg);
     msg.type = MSG_UNDO_FILE;
@@ -435,10 +445,51 @@ void cmd_undo(char* filename) {
         return;
     }
     
-    if (response.error_code == SUCCESS) {
+    // Check if NS returned error or SS info
+    if (response.type == MSG_RESPONSE && response.error_code != SUCCESS) {
+        printf("Error: %s\n", get_error_string(response.error_code));
+        return;
+    }
+    
+    if (response.type != MSG_SS_INFO) {
+        printf("Error: Unexpected response from server\n");
+        return;
+    }
+    
+    // Connect directly to Storage Server
+    int ss_fd = connect_to_storage_server(response.client_ip, response.client_port);
+    if (ss_fd < 0) {
+        printf("Error: Could not connect to storage server\n");
+        return;
+    }
+    
+    // Send UNDO request to SS
+    Message ss_msg;
+    init_message(&ss_msg);
+    ss_msg.type = MSG_UNDO_FILE;
+    strncpy(ss_msg.username, client.username, MAX_USERNAME_LEN - 1);
+    strncpy(ss_msg.filename, filename, MAX_FILENAME_LEN - 1);
+    
+    if (send_message(ss_fd, &ss_msg) < 0) {
+        printf("Error: Failed to send UNDO request\n");
+        close(ss_fd);
+        return;
+    }
+    
+    // Receive response from SS
+    Message ss_response;
+    if (receive_message(ss_fd, &ss_response) < 0) {
+        printf("Error: Failed to receive response from storage server\n");
+        close(ss_fd);
+        return;
+    }
+    
+    close(ss_fd);
+    
+    if (ss_response.error_code == SUCCESS) {
         printf("Undo Successful!\n");
     } else {
-        printf("Error: %s\n", get_error_string(response.error_code));
+        printf("Error: %s\n", get_error_string(ss_response.error_code));
     }
 }
 

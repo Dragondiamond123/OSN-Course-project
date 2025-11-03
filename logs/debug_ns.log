@@ -1,0 +1,149 @@
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'finaltest.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'demo.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'myfile.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'test.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'test1.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'mytest.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'verify_1761317411.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'file.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'testfile.txt' into trie
+[2025-11-02 14:38:30] [DEBUG] src/trie.c:47 - Inserted file 'quicktest.txt' into trie
+[2025-11-02 14:38:30] [INFO] src/name_server.c:213 - Name Server initialized on port 8080
+[2025-11-02 14:38:30] [INFO] src/name_server.c:248 - Server socket created and listening on port 8080
+[2025-11-02 14:38:32] [INFO] src/name_server.c:1158 - New connection from 127.0.0.1:54148
+[2025-11-02 14:38:32] [DEBUG] src/protocol.c:73 - Received message type 101, size 65904 bytes
+[2025-11-02 14:38:32] [INFO] src/name_server.c:417 - Storage server registration request from 127.0.0.1:8080
+[2025-11-02 14:38:32] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:38:32] [INFO] src/name_server.c:464 - Storage server registered with ID 1
+[2025-11-02 14:39:07] [INFO] src/name_server.c:1158 - New connection from 127.0.0.1:36204
+[2025-11-02 14:39:07] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
+[2025-11-02 14:39:07] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:36204
+[2025-11-02 14:39:07] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:39:07] [INFO] src/name_server.c:498 - Client registered: alice
+[2025-11-02 14:39:07] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:39:07] [INFO] src/name_server.c:507 - CREATE request: file=debugtest.txt, user=alice
+[2025-11-02 14:39:07] [DEBUG] src/cache.c:80 - Cache MISS for 'debugtest.txt'
+[2025-11-02 14:39:07] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
+[2025-11-02 14:39:07] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:39:07] [DEBUG] src/name_server.c:556 - Received SS response, error_code=0
+[2025-11-02 14:39:07] [DEBUG] src/name_server.c:559 - Creating metadata for file: debugtest.txt
+[2025-11-02 14:39:07] [DEBUG] src/name_server.c:562 - Acquired metadata_lock
+[2025-11-02 14:39:07] [DEBUG] src/trie.c:47 - Inserted file 'debugtest.txt' into trie
+[2025-11-02 14:39:07] [DEBUG] src/name_server.c:570 - Released metadata_lock
+[2025-11-02 14:39:07] [DEBUG] src/name_server.c:578 - Metadata saved to disk
+[2025-11-02 14:39:07] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
+[2025-11-02 14:39:07] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 14:39:07] [INFO] src/name_server.c:1058 - Client disconnected
+[2025-11-02 14:39:56] [INFO] src/name_server.c:1158 - New connection from 127.0.0.1:58210
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
+[2025-11-02 14:39:56] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:58210
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:39:56] [INFO] src/name_server.c:498 - Client registered: alice
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:39:56] [INFO] src/name_server.c:507 - CREATE request: file=perfect.txt, user=alice
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:39:56] [DEBUG] src/name_server.c:556 - Received SS response, error_code=0
+[2025-11-02 14:39:56] [DEBUG] src/name_server.c:559 - Creating metadata for file: perfect.txt
+[2025-11-02 14:39:56] [DEBUG] src/name_server.c:562 - Acquired metadata_lock
+[2025-11-02 14:39:56] [DEBUG] src/trie.c:47 - Inserted file 'perfect.txt' into trie
+[2025-11-02 14:39:56] [DEBUG] src/name_server.c:570 - Released metadata_lock
+[2025-11-02 14:39:56] [DEBUG] src/name_server.c:578 - Metadata saved to disk
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 14:39:56] [INFO] src/name_server.c:697 - WRITE route request: file=perfect.txt, user=alice
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:75 - Cache HIT for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:44 - Sent message type 204, size 65904 bytes
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:73 - Received message type 104, size 65904 bytes
+[2025-11-02 14:39:56] [INFO] src/name_server.c:645 - READ request: file=perfect.txt, user=alice
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:75 - Cache HIT for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:75 - Cache HIT for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:44 - Sent message type 204, size 65904 bytes
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:73 - Received message type 106, size 65904 bytes
+[2025-11-02 14:39:56] [INFO] src/name_server.c:589 - VIEW request: user=alice, flags=2
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:75 - Cache HIT for 'perfect.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'debugtest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'debugtest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'quicktest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'quicktest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'testfile.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'testfile.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'file.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'file.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'verify_1761317411.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'verify_1761317411.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'mytest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'mytest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'test1.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'test1.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'test.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'test.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'myfile.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'myfile.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'demo.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'demo.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:80 - Cache MISS for 'finaltest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/cache.c:124 - Cache PUT for 'finaltest.txt'
+[2025-11-02 14:39:56] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
+[2025-11-02 14:39:56] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 14:39:56] [INFO] src/name_server.c:1058 - Client disconnected
+[2025-11-02 14:40:40] [INFO] src/name_server.c:1158 - New connection from 127.0.0.1:37366
+[2025-11-02 14:40:40] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
+[2025-11-02 14:40:40] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:37366
+[2025-11-02 14:40:40] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:40:40] [INFO] src/name_server.c:498 - Client registered: alice
+[2025-11-02 14:40:48] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:40:48] [INFO] src/name_server.c:507 - CREATE request: file=manual.txt, user=alice
+[2025-11-02 14:40:48] [DEBUG] src/cache.c:80 - Cache MISS for 'manual.txt'
+[2025-11-02 14:40:48] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
+[2025-11-02 14:40:48] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:40:48] [DEBUG] src/name_server.c:556 - Received SS response, error_code=0
+[2025-11-02 14:40:48] [DEBUG] src/name_server.c:559 - Creating metadata for file: manual.txt
+[2025-11-02 14:40:48] [DEBUG] src/name_server.c:562 - Acquired metadata_lock
+[2025-11-02 14:40:48] [DEBUG] src/trie.c:47 - Inserted file 'manual.txt' into trie
+[2025-11-02 14:40:48] [DEBUG] src/name_server.c:570 - Released metadata_lock
+[2025-11-02 14:40:48] [DEBUG] src/name_server.c:578 - Metadata saved to disk
+[2025-11-02 14:40:48] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
+[2025-11-02 14:41:00] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 14:41:00] [INFO] src/name_server.c:697 - WRITE route request: file=manual.txt, user=alice
+[2025-11-02 14:41:00] [DEBUG] src/cache.c:80 - Cache MISS for 'manual.txt'
+[2025-11-02 14:41:00] [DEBUG] src/cache.c:124 - Cache PUT for 'manual.txt'
+[2025-11-02 14:41:00] [DEBUG] src/cache.c:75 - Cache HIT for 'manual.txt'
+[2025-11-02 14:41:00] [DEBUG] src/protocol.c:44 - Sent message type 204, size 65904 bytes
+[2025-11-02 14:42:13] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 14:42:13] [INFO] src/name_server.c:1058 - Client disconnected
+[2025-11-02 14:43:11] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 14:43:11] [INFO] src/name_server.c:1048 - Storage server connection closed
+[2025-11-02 14:43:12] [INFO] src/name_server.c:1158 - New connection from 127.0.0.1:35622
+[2025-11-02 14:43:12] [DEBUG] src/protocol.c:73 - Received message type 101, size 65904 bytes
+[2025-11-02 14:43:12] [INFO] src/name_server.c:417 - Storage server registration request from 127.0.0.1:8080
+[2025-11-02 14:43:12] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:43:12] [INFO] src/name_server.c:464 - Storage server registered with ID 2
+[2025-11-02 14:43:31] [INFO] src/name_server.c:1158 - New connection from 127.0.0.1:43266
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:43266
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/name_server.c:498 - Client registered: alice
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/name_server.c:507 - CREATE request: file=testdebug.txt, user=alice
+[2025-11-02 14:43:31] [DEBUG] src/cache.c:80 - Cache MISS for 'testdebug.txt'
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:43:31] [DEBUG] src/name_server.c:556 - Received SS response, error_code=0
+[2025-11-02 14:43:31] [DEBUG] src/name_server.c:559 - Creating metadata for file: testdebug.txt
+[2025-11-02 14:43:31] [DEBUG] src/name_server.c:562 - Acquired metadata_lock
+[2025-11-02 14:43:31] [DEBUG] src/trie.c:47 - Inserted file 'testdebug.txt' into trie
+[2025-11-02 14:43:31] [DEBUG] src/name_server.c:570 - Released metadata_lock
+[2025-11-02 14:43:31] [DEBUG] src/name_server.c:578 - Metadata saved to disk
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 14:43:31] [INFO] src/name_server.c:697 - WRITE route request: file=testdebug.txt, user=alice
+[2025-11-02 14:43:31] [DEBUG] src/cache.c:80 - Cache MISS for 'testdebug.txt'
+[2025-11-02 14:43:31] [DEBUG] src/cache.c:124 - Cache PUT for 'testdebug.txt'
+[2025-11-02 14:43:31] [DEBUG] src/cache.c:75 - Cache HIT for 'testdebug.txt'
+[2025-11-02 14:43:31] [DEBUG] src/protocol.c:44 - Sent message type 204, size 65904 bytes
+[2025-11-02 14:43:31] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 14:43:31] [INFO] src/name_server.c:1058 - Client disconnected

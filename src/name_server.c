@@ -553,28 +553,38 @@ void handle_create_file(int client_fd, Message* msg) {
         return;
     }
     
+    LOG_DEBUG("Received SS response, error_code=%d", ss_response.error_code);
+    
     if (ss_response.error_code == SUCCESS) {
+        LOG_DEBUG("Creating metadata for file: %s", msg->filename);
         // Create metadata
         pthread_mutex_lock(&ns.metadata_lock);
+        LOG_DEBUG("Acquired metadata_lock");
         FileMetadata* metadata = create_file_metadata(msg->filename, msg->username, ss->id);
         metadata->next = ns.metadata_list;
         ns.metadata_list = metadata;
-        pthread_mutex_unlock(&ns.metadata_lock);
         
-        // Add to trie
+        // Add to trie (must be done while holding metadata_lock to avoid race)
         trie_insert(ns.file_index, msg->filename, metadata);
+        pthread_mutex_unlock(&ns.metadata_lock);
+        LOG_DEBUG("Released metadata_lock");
         
         response.error_code = SUCCESS;
         snprintf(response.data, MAX_CONTENT_LEN, "File '%s' created successfully", msg->filename);
         printf("[NM] File created: %s (owner: %s)\n", msg->filename, msg->username);
-        // Persist metadata
+        
+        // Persist metadata (must be called AFTER unlocking)
+        LOG_DEBUG("About to save metadata to disk");
         save_metadata_to_disk();
+        LOG_DEBUG("Metadata saved to disk");
     } else {
         response.error_code = ss_response.error_code;
         strcpy(response.data, ss_response.data);
     }
     
+    LOG_DEBUG("About to send response to client");
     send_message(client_fd, &response);
+    LOG_DEBUG("Response sent to client");
 }
 
 // Handle VIEW files request
@@ -828,22 +838,12 @@ void handle_info_file(int client_fd, Message* msg) {
         response.error_code = ERR_FILE_NOT_FOUND;
         snprintf(response.data, MAX_CONTENT_LEN, "File '%s' not found", msg->filename);
         send_message(client_fd, &response);
+        LOG_DEBUG("INFO failed: File not found - %s", msg->filename);
         return;
     }
 
-    // Fetch content from SS to compute size/words if needed
-    StorageServerInfo* ss = get_storage_server(metadata->ss_id);
-    long size = 0;
-    if (ss) {
-        Message r; init_message(&r); r.type = MSG_READ_FILE; strncpy(r.filename, msg->filename, MAX_FILENAME_LEN-1);
-        if (send_message(ss->socket_fd, &r) == 0) {
-            Message rcv; if (receive_message(ss->socket_fd, &rcv) == 0 && rcv.error_code == SUCCESS) {
-                size = (long)strlen(rcv.data);
-                metadata->char_count = (int)size;
-                metadata->word_count = count_words(rcv.data);
-            }
-        }
-    }
+    // Use metadata information (size, word_count, char_count are tracked in metadata)
+    long size = metadata->size;
 
     char created[20], modified[20], accessed[20];
     struct tm* tm_info;
@@ -865,10 +865,11 @@ void handle_info_file(int client_fd, Message* msg) {
     }
 
     snprintf(response.data, MAX_CONTENT_LEN,
-        "--> File: %s\n--> Owner: %s\n--> Created: %s\n--> Last Modified: %s\n--> Size: %ld bytes\n--> Access: %s\n--> Last Accessed: %s by %s\n",
-        metadata->filename, metadata->owner, created, modified, size, acl_buf, accessed, metadata->last_accessed_by);
+        "--> File: %s\n--> Owner: %s\n--> Created: %s\n--> Last Modified: %s\n--> Size: %ld bytes\n--> Words: %d\n--> Chars: %d\n--> Access: %s\n--> Last Accessed: %s by %s\n",
+        metadata->filename, metadata->owner, created, modified, size, metadata->word_count, metadata->char_count, acl_buf, accessed, metadata->last_accessed_by);
 
     response.error_code = SUCCESS;
+    LOG_DEBUG("INFO response sent for %s", msg->filename);
     send_message(client_fd, &response);
 }
 
@@ -922,18 +923,45 @@ void handle_rem_access(int client_fd, Message* msg) {
     send_message(client_fd, &response);
 }
 
-// Handle UNDO (forward to SS)
+// Handle UNDO (return SS info to client for direct connection)
 void handle_undo_file(int client_fd, Message* msg) {
-    Message response; init_message(&response); response.type = MSG_RESPONSE;
+    LOG_INFO("UNDO request: file=%s, user=%s", msg->filename, msg->username);
+    
+    Message response;
+    init_message(&response);
+    response.type = MSG_SS_INFO;
+    
     FileMetadata* metadata = get_file_metadata(msg->filename);
-    if (!metadata) { response.error_code = ERR_FILE_NOT_FOUND; send_message(client_fd, &response); return; }
+    if (!metadata) {
+        response.error_code = ERR_FILE_NOT_FOUND;
+        snprintf(response.data, MAX_CONTENT_LEN, "File '%s' not found", msg->filename);
+        send_message(client_fd, &response);
+        return;
+    }
+    
+    // Check if user is owner or has write access
+    if (!check_access(msg->filename, msg->username, PERM_WRITE)) {
+        response.error_code = ERR_NO_WRITE_ACCESS;
+        snprintf(response.data, MAX_CONTENT_LEN, "No write access to '%s'", msg->filename);
+        send_message(client_fd, &response);
+        return;
+    }
+    
     StorageServerInfo* ss = get_storage_server(metadata->ss_id);
-    if (!ss) { response.error_code = ERR_SS_UNAVAILABLE; send_message(client_fd, &response); return; }
-    Message fwd; copy_message(&fwd, msg); fwd.type = MSG_UNDO_FILE;
-    if (send_message(ss->socket_fd, &fwd) < 0) { response.error_code = ERR_NETWORK_ERROR; send_message(client_fd, &response); return; }
-    Message ss_resp; if (receive_message(ss->socket_fd, &ss_resp) < 0) { response.error_code = ERR_NETWORK_ERROR; send_message(client_fd, &response); return; }
-    response.error_code = ss_resp.error_code; strncpy(response.data, ss_resp.data, MAX_CONTENT_LEN-1);
+    if (!ss) {
+        response.error_code = ERR_SS_UNAVAILABLE;
+        snprintf(response.data, MAX_CONTENT_LEN, "Storage server unavailable");
+        send_message(client_fd, &response);
+        return;
+    }
+    
+    // Return SS info to client for direct connection
+    response.error_code = SUCCESS;
+    strncpy(response.client_ip, ss->ip, INET_ADDRSTRLEN - 1);
+    response.client_port = ss->client_port;
     send_message(client_fd, &response);
+    
+    LOG_INFO("UNDO route provided: %s:%d", ss->ip, ss->client_port);
 }
 
 // Handle EXEC (fetch content from SS and run on NM)
@@ -1035,13 +1063,12 @@ void* handle_client(void* arg) {
     if (msg.type == MSG_SS_REGISTER) {
         // Treat this socket as Storage Server control connection
         handle_ss_registration(client_fd, &msg);
-        // Keep receiving SS messages (heartbeats, acks); currently no-op
+        // Socket remains open for request-response operations (CREATE, DELETE, etc.)
+        // Don't loop here - let other handlers use the socket synchronously
+        LOG_INFO("Storage server registered, socket available for operations");
+        // Keep thread alive to maintain the connection (don't close socket)
         while (ns.running) {
-            if (receive_message(client_fd, &msg) < 0) {
-                LOG_INFO("Storage server connection closed");
-                break;
-            }
-            // Future: handle heartbeats/status from SS here
+            sleep(1);  // Just keep thread alive, socket is used by other threads
         }
     } else {
         // It's a client; process first message then loop
@@ -1084,7 +1111,35 @@ void* handle_storage_server(void* arg) {
             break;
         }
         
+        LOG_INFO("Received message from SS, type=%d", msg.type);
+        
         // Handle SS messages (heartbeat, status updates, etc.)
+        if (msg.type == MSG_UPDATE_METADATA) {
+            LOG_INFO("Handling metadata update message for file: %s", msg.filename);
+            // Update file metadata
+            LOG_DEBUG("Received metadata update: file=%s, size=%d, words=%d, chars=%d",
+                     msg.filename, msg.data_len, msg.word_index, msg.sentence_num);
+            
+            pthread_mutex_lock(&ns.metadata_lock);
+            FileMetadata* metadata = get_file_metadata(msg.filename);
+            if (metadata) {
+                metadata->size = msg.data_len;
+                metadata->word_count = msg.word_index;
+                metadata->char_count = msg.sentence_num;
+                metadata->last_modified = time(NULL);
+                strncpy(metadata->last_accessed_by, msg.username, MAX_USERNAME_LEN - 1);
+                metadata->last_accessed = time(NULL);
+                LOG_DEBUG("Updated metadata for %s: size=%ld, words=%d, chars=%d",
+                         msg.filename, metadata->size, metadata->word_count, metadata->char_count);
+                
+                // Persist metadata
+                pthread_mutex_unlock(&ns.metadata_lock);
+                save_metadata_to_disk();
+            } else {
+                pthread_mutex_unlock(&ns.metadata_lock);
+                LOG_ERROR("Metadata update failed: file %s not found", msg.filename);
+            }
+        }
     }
     
     close(ss_fd);

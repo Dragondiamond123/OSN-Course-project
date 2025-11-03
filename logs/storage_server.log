@@ -1,0 +1,101 @@
+[2025-11-02 14:33:02] [INFO] src/file_manager.c:17 - File manager initialized with storage path: ./storage
+[2025-11-02 14:33:02] [INFO] src/storage_server.c:37 - Storage Server initialized
+[2025-11-02 14:33:02] [DEBUG] src/protocol.c:44 - Sent message type 101, size 65904 bytes
+[2025-11-02 14:33:02] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:33:02] [INFO] src/storage_server.c:163 - Registered with Name Server, assigned ID: 2
+[2025-11-02 14:33:02] [ERROR] src/storage_server.c:78 - Bind failed: Address already in use
+[2025-11-02 14:33:02] [ERROR] src/storage_server.c:539 - Failed to create client server socket
+===========================================
+   Storage Server Started (ID: 2)
+   Client Port: 8081
+   Storage Path: ./storage
+===========================================
+[2025-11-02 14:34:31] Registered with NM, ID=1
+[2025-11-02 14:34:42] Registered with NM, ID=2
+[2025-11-02 14:35:31] Registered with NM, ID=1
+[2025-11-02 14:36:16] CREATE file=final.txt owner=alice
+[2025-11-02 14:38:32] Registered with NM, ID=1
+[2025-11-02 14:39:07] CREATE file=debugtest.txt owner=alice
+[2025-11-02 14:39:56] CREATE file=perfect.txt owner=alice
+[2025-11-02 14:39:56] WRITE file=perfect.txt sentence=0 user=alice
+[2025-11-02 14:39:56] READ file=perfect.txt user=
+[2025-11-02 14:40:48] CREATE file=manual.txt owner=alice
+[2025-11-02 14:41:00] WRITE file=manual.txt sentence=0 user=alice
+[2025-11-02 14:43:12] Registered with NM, ID=2
+[2025-11-02 14:43:31] CREATE file=testdebug.txt owner=alice
+[2025-11-02 14:43:31] WRITE file=testdebug.txt sentence=0 user=alice
+[2025-11-02 14:44:09] Registered with NM, ID=1
+[2025-11-02 14:44:37] CREATE file=final_working.txt owner=alice
+[2025-11-02 14:44:37] WRITE file=final_working.txt sentence=0 user=alice
+[2025-11-02 14:47:30] Registered with NM, ID=2
+[2025-11-02 14:47:36] CREATE file=testfinal.txt owner=alice
+[2025-11-02 14:49:58] Registered with NM, ID=1
+[2025-11-02 14:50:05] CREATE file=newtestfile.txt owner=alice
+[2025-11-02 14:50:17] CREATE file=final_test.txt owner=alice
+[2025-11-02 14:51:40] CREATE file=simple_test.txt owner=alice
+[2025-11-02 14:51:51] CREATE file=write_test.txt owner=alice
+[2025-11-02 14:51:52] WRITE file=write_test.txt sentence=0 user=alice
+[2025-11-02 14:51:54] READ file=write_test.txt user=
+[2025-11-02 14:52:22] CREATE file=multi_sentence.txt owner=alice
+[2025-11-02 14:53:32] CREATE file=test_multi.txt owner=alice
+[2025-11-02 14:53:58] CREATE file=test_multi.txt owner=alice
+[2025-11-02 14:54:48] WRITE file=myfile.txt sentence=0 user=alice
+[2025-11-02 14:54:50] READ file=myfile.txt user=
+[2025-11-02 14:55:12] CREATE file=fresh_file_1762075512.txt owner=alice
+[2025-11-02 14:55:45] Registered with NM, ID=1
+[2025-11-02 14:55:55] CREATE file=successful_test.txt owner=alice
+[2025-11-02 14:55:56] WRITE file=successful_test.txt sentence=0 user=alice
+[2025-11-02 14:55:58] READ file=successful_test.txt user=
+[2025-11-02 14:56:15] CREATE file=demo_file.txt owner=alice
+[2025-11-02 14:56:16] WRITE file=demo_file.txt sentence=0 user=alice
+[2025-11-02 14:56:19] READ file=demo_file.txt user=
+[2025-11-02 14:58:26] CREATE file=tilak.txt owner=alice
+[2025-11-02 14:58:55] WRITE file=tilak.txt sentence=0 user=alice
+[2025-11-02 15:00:09] READ file=tilak.txt user=
+[2025-11-02 15:05:59] Registered with NM, ID=1
+[2025-11-02 15:06:12] CREATE file=info_test.txt owner=alice
+[2025-11-02 15:06:13] WRITE file=info_test.txt sentence=0 user=alice
+[2025-11-02 15:07:46] Registered with NM, ID=1
+[2025-11-02 15:07:58] CREATE file=final_info_test.txt owner=alice
+[2025-11-02 15:07:59] WRITE file=final_info_test.txt sentence=0 user=alice
+[2025-11-02 15:08:45] Registered with NM, ID=1
+[2025-11-02 15:08:47] CREATE file=test_meta.txt owner=alice
+[2025-11-02 15:08:48] WRITE file=test_meta.txt sentence=0 user=alice
+[2025-11-02 15:09:31] CREATE file=1.txt owner=alice
+[2025-11-02 15:09:48] WRITE file=1.txt sentence=0 user=alice
+[2025-11-02 15:10:36] READ file=1.txt user=
+[2025-11-02 15:13:07] Registered with NM, ID=1
+[2025-11-02 15:13:19] CREATE file=final_fix_test.txt owner=alice
+[2025-11-02 15:13:20] WRITE file=final_fix_test.txt sentence=0 user=alice
+[2025-11-02 15:14:02] CREATE file=2.txt owner=alice
+[2025-11-02 15:15:26] Registered with NM, ID=1
+[2025-11-02 15:15:36] CREATE file=test_create_fix.txt owner=alice
+[2025-11-02 15:18:12] Registered with NM, ID=1
+[2025-11-02 15:19:11] Registered with NM, ID=1
+[2025-11-02 15:19:24] WRITE file=final_working.txt sentence=0 user=alice
+[2025-11-02 15:19:26] READ file=final_working.txt user=
+[2025-11-02 15:19:49] CREATE file=2.txt owner=alice
+[2025-11-02 15:19:57] WRITE file=2.txt sentence=0 user=alice
+[2025-11-02 15:20:30] READ file=2.txt user=
+[2025-11-02 15:23:19] READ file=2.txt user=
+[2025-11-02 15:24:14] WRITE file=2.txt sentence=0 user=bob
+[2025-11-02 15:24:52] READ file=2.txt user=
+[2025-11-02 15:25:27] WRITE file=2.txt sentence=0 user=alice
+[2025-11-02 15:26:15] WRITE file=2.txt sentence=0 user=alice
+[2025-11-02 15:26:46] READ file=2.txt user=
+[2025-11-02 15:38:18] Registered with NM, ID=1
+[2025-11-02 15:38:49] Registered with NM, ID=1
+[2025-11-02 15:39:12] CREATE file=undo_test.txt owner=alice
+[2025-11-02 15:39:12] WRITE file=undo_test.txt sentence=1 user=alice
+[2025-11-02 15:40:44] Registered with NM, ID=2
+[2025-11-02 15:41:22] WRITE file=undo_test.txt sentence=1 user=alice
+[2025-11-02 15:41:25] READ file=undo_test.txt user=
+[2025-11-02 15:41:25] WRITE file=undo_test.txt sentence=1 user=alice
+[2025-11-02 15:41:28] READ file=undo_test.txt user=
+[2025-11-02 15:41:28] UNDO file=undo_test.txt user=alice
+[2025-11-02 15:41:28] READ file=undo_test.txt user=
+[2025-11-02 15:43:33] CREATE file=fresh_undo.txt owner=alice
+[2025-11-02 15:43:33] WRITE file=fresh_undo.txt sentence=1 user=alice
+[2025-11-02 15:44:45] Registered with NM, ID=1
+[2025-11-02 15:45:20] CREATE file=test1.txt owner=alice
+[2025-11-02 15:45:20] WRITE file=test1.txt sentence=1 user=alice

@@ -1,0 +1,27 @@
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'finaltest.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'demo.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'myfile.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'test.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'test1.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'mytest.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'verify_1761317411.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'file.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'testfile.txt' into trie
+[2025-11-02 14:35:28] [DEBUG] src/trie.c:47 - Inserted file 'quicktest.txt' into trie
+[2025-11-02 14:35:28] [INFO] src/name_server.c:213 - Name Server initialized on port 8080
+[2025-11-02 14:35:28] [INFO] src/name_server.c:248 - Server socket created and listening on port 8080
+[2025-11-02 14:35:31] [INFO] src/name_server.c:1152 - New connection from 127.0.0.1:52944
+[2025-11-02 14:35:31] [DEBUG] src/protocol.c:73 - Received message type 101, size 65904 bytes
+[2025-11-02 14:35:31] [INFO] src/name_server.c:417 - Storage server registration request from 127.0.0.1:8080
+[2025-11-02 14:35:31] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:35:31] [INFO] src/name_server.c:464 - Storage server registered with ID 1
+[2025-11-02 14:36:07] [INFO] src/name_server.c:1152 - New connection from 127.0.0.1:60840
+[2025-11-02 14:36:07] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
+[2025-11-02 14:36:07] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:60840
+[2025-11-02 14:36:07] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 14:36:07] [INFO] src/name_server.c:498 - Client registered: alice
+[2025-11-02 14:36:16] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:36:16] [INFO] src/name_server.c:507 - CREATE request: file=final.txt, user=alice
+[2025-11-02 14:36:16] [DEBUG] src/cache.c:80 - Cache MISS for 'final.txt'
+[2025-11-02 14:36:16] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
+[2025-11-02 14:36:16] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes

@@ -1,0 +1,11 @@
+[2025-11-02 14:35:31] [INFO] src/file_manager.c:17 - File manager initialized with storage path: ./storage
+[2025-11-02 14:35:31] [INFO] src/storage_server.c:37 - Storage Server initialized
+[2025-11-02 14:35:31] [DEBUG] src/protocol.c:44 - Sent message type 101, size 65904 bytes
+[2025-11-02 14:35:31] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 14:35:31] [INFO] src/storage_server.c:163 - Registered with Name Server, assigned ID: 1
+[2025-11-02 14:35:31] [INFO] src/storage_server.c:89 - Client server socket created on port 8081
+[2025-11-02 14:36:16] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 14:36:16] [INFO] src/storage_server.c:175 - CREATE request: file=final.txt
+[2025-11-02 14:36:16] [INFO] src/file_manager.c:207 - Created file: final.txt by alice
+[2025-11-02 14:36:16] [INFO] src/storage_server.c:187 - File created: final.txt
+[2025-11-02 14:36:16] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes

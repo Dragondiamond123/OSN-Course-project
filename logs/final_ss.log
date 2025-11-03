@@ -1,0 +1,113 @@
+[2025-11-02 15:19:11] [INFO] src/file_manager.c:18 - File manager initialized with storage path: ./storage
+[2025-11-02 15:19:11] [INFO] src/storage_server.c:52 - Storage Server initialized
+[2025-11-02 15:19:11] [DEBUG] src/protocol.c:44 - Sent message type 101, size 65904 bytes
+[2025-11-02 15:19:11] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
+[2025-11-02 15:19:11] [INFO] src/storage_server.c:178 - Registered with Name Server, assigned ID: 1
+[2025-11-02 15:19:11] [INFO] src/storage_server.c:104 - Client server socket created on port 8081
+[2025-11-02 15:19:24] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:19:24] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 15:19:24] [INFO] src/storage_server.c:307 - WRITE request: file=final_working.txt, sentence=0
+[2025-11-02 15:19:24] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:19:26] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:19:26] [DEBUG] src/protocol.c:73 - Received message type 104, size 65904 bytes
+[2025-11-02 15:19:26] [INFO] src/storage_server.c:237 - READ request: file=final_working.txt from client
+[2025-11-02 15:19:26] [INFO] src/storage_server.c:250 - File read: final_working.txt
+[2025-11-02 15:19:26] [DEBUG] src/protocol.c:44 - Sent message type 205, size 65904 bytes
+[2025-11-02 15:19:49] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
+[2025-11-02 15:19:49] [INFO] src/storage_server.c:190 - CREATE request: file=2.txt
+[2025-11-02 15:19:49] [INFO] src/file_manager.c:213 - Created file: 2.txt by alice
+[2025-11-02 15:19:49] [INFO] src/storage_server.c:202 - File created: 2.txt
+[2025-11-02 15:19:49] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:19:57] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:19:57] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 15:19:57] [INFO] src/storage_server.c:307 - WRITE request: file=2.txt, sentence=0
+[2025-11-02 15:19:57] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:00] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:20:00] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='', word_index=1, word_count=0, new_content='hello'
+[2025-11-02 15:20:00] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello'
+[2025-11-02 15:20:00] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:02] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:20:02] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello', word_index=2, word_count=1, new_content='world'
+[2025-11-02 15:20:02] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world'
+[2025-11-02 15:20:02] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:05] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:20:05] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world', word_index=3, word_count=2, new_content='i'
+[2025-11-02 15:20:05] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i'
+[2025-11-02 15:20:05] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:08] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:20:08] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i', word_index=4, word_count=3, new_content='am'
+[2025-11-02 15:20:08] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i am'
+[2025-11-02 15:20:08] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:12] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:20:12] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i am', word_index=5, word_count=4, new_content='tilak'
+[2025-11-02 15:20:12] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i am tilak'
+[2025-11-02 15:20:12] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:21] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:20:21] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:20:21] [INFO] src/storage_server.c:423 - Write completed: 2.txt
+[2025-11-02 15:20:30] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:20:30] [DEBUG] src/protocol.c:73 - Received message type 104, size 65904 bytes
+[2025-11-02 15:20:30] [INFO] src/storage_server.c:237 - READ request: file=2.txt from client
+[2025-11-02 15:20:30] [INFO] src/storage_server.c:250 - File read: 2.txt
+[2025-11-02 15:20:30] [DEBUG] src/protocol.c:44 - Sent message type 205, size 65904 bytes
+[2025-11-02 15:23:19] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:23:19] [DEBUG] src/protocol.c:73 - Received message type 104, size 65904 bytes
+[2025-11-02 15:23:19] [INFO] src/storage_server.c:237 - READ request: file=2.txt from client
+[2025-11-02 15:23:19] [INFO] src/storage_server.c:250 - File read: 2.txt
+[2025-11-02 15:23:19] [DEBUG] src/protocol.c:44 - Sent message type 205, size 65904 bytes
+[2025-11-02 15:24:14] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:24:14] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 15:24:14] [INFO] src/storage_server.c:307 - WRITE request: file=2.txt, sentence=0
+[2025-11-02 15:24:14] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:24:32] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:24:32] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i am tilak', word_index=6, word_count=5, new_content='added'
+[2025-11-02 15:24:32] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i am tilak added'
+[2025-11-02 15:24:32] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:24:36] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:24:36] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i am tilak added', word_index=7, word_count=6, new_content='by'
+[2025-11-02 15:24:36] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i am tilak added by'
+[2025-11-02 15:24:36] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:24:40] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:24:40] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i am tilak added by', word_index=8, word_count=7, new_content='bob'
+[2025-11-02 15:24:40] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i am tilak added by bob'
+[2025-11-02 15:24:40] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:24:45] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:24:45] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:24:45] [INFO] src/storage_server.c:423 - Write completed: 2.txt
+[2025-11-02 15:24:52] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:24:52] [DEBUG] src/protocol.c:73 - Received message type 104, size 65904 bytes
+[2025-11-02 15:24:52] [INFO] src/storage_server.c:237 - READ request: file=2.txt from client
+[2025-11-02 15:24:52] [INFO] src/storage_server.c:250 - File read: 2.txt
+[2025-11-02 15:24:52] [DEBUG] src/protocol.c:44 - Sent message type 205, size 65904 bytes
+[2025-11-02 15:25:27] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:25:27] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 15:25:27] [INFO] src/storage_server.c:307 - WRITE request: file=2.txt, sentence=0
+[2025-11-02 15:25:27] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:25:35] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:25:35] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i am tilak added by bob', word_index=10, word_count=8, new_content='mistake'
+[2025-11-02 15:25:35] [ERROR] src/file_manager.c:132 - Invalid word_index: 10 (word_count=8)
+[2025-11-02 15:25:35] [DEBUG] src/protocol.c:44 - Sent message type 201, size 65904 bytes
+[2025-11-02 15:25:35] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 15:25:35] [ERROR] src/storage_server.c:343 - Client disconnected during write
+[2025-11-02 15:26:15] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:26:15] [DEBUG] src/protocol.c:73 - Received message type 105, size 65904 bytes
+[2025-11-02 15:26:15] [INFO] src/storage_server.c:307 - WRITE request: file=2.txt, sentence=0
+[2025-11-02 15:26:15] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:26:33] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:26:33] [DEBUG] src/file_manager.c:126 - apply_word_update: sentence='hello world i am tilak added by bob', word_index=9, word_count=8, new_content='mistake'
+[2025-11-02 15:26:33] [DEBUG] src/file_manager.c:159 - apply_word_update result: 'hello world i am tilak added by bob mistake'
+[2025-11-02 15:26:33] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:26:41] [DEBUG] src/protocol.c:73 - Received message type 0, size 65904 bytes
+[2025-11-02 15:26:41] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
+[2025-11-02 15:26:41] [INFO] src/storage_server.c:423 - Write completed: 2.txt
+[2025-11-02 15:26:46] [INFO] src/storage_server.c:612 - Client connected for file operation
+[2025-11-02 15:26:46] [DEBUG] src/protocol.c:73 - Received message type 104, size 65904 bytes
+[2025-11-02 15:26:46] [INFO] src/storage_server.c:237 - READ request: file=2.txt from client
+[2025-11-02 15:26:46] [INFO] src/storage_server.c:250 - File read: 2.txt
+[2025-11-02 15:26:46] [DEBUG] src/protocol.c:44 - Sent message type 205, size 65904 bytes
+[2025-11-02 15:26:58] [DEBUG] src/protocol.c:73 - Received message type 113, size 65904 bytes
+[2025-11-02 15:26:58] [ERROR] src/storage_server.c:506 - Unknown NM message type: 113
+[2025-11-02 15:35:48] [INFO] src/storage_server.c:549 - Shutting down Storage Server...
+[2025-11-02 15:36:26] [ERROR] src/protocol.c:64 - Connection closed while receiving
+[2025-11-02 15:36:26] [ERROR] src/storage_server.c:535 - Lost connection to Name Server
+[2025-11-02 15:38:17] [INFO] src/storage_server.c:549 - Shutting down Storage Server...

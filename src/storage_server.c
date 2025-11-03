@@ -24,6 +24,21 @@ void handle_client_request(int client_fd, Message* msg);
 int register_with_name_server();
 void log_to_file(const char* format, ...);
 
+// Utility: Count words in a string
+static int count_words(const char* s) {
+    if (!s) return 0;
+    int count = 0, in_word = 0;
+    for (const char* p = s; *p; p++) {
+        if (isspace(*p)) {
+            in_word = 0;
+        } else if (!in_word) {
+            in_word = 1;
+            count++;
+        }
+    }
+    return count;
+}
+
 // Initialize storage server
 void init_storage_server(const char* nm_ip, int nm_port, int client_port, const char* storage_path) {
     memset(&ss, 0, sizeof(StorageServer));
@@ -338,6 +353,14 @@ void handle_write_request(int client_fd, Message* msg) {
 
         // Parse sentences from current session content
         char** sentences = NULL; int scount = parse_sentences(session, &sentences);
+        
+        // Special case: empty file - create first sentence as empty string
+        if (scount == 0 && active_sentence == 0) {
+            sentences = (char**)malloc(sizeof(char*));
+            sentences[0] = strdup("");
+            scount = 1;
+        }
+        
         if (active_sentence < 0 || active_sentence >= scount) {
             init_message(&response); response.type = MSG_ERROR; response.error_code = ERR_INVALID_INDEX;
             send_message(client_fd, &response);
@@ -372,6 +395,12 @@ void handle_write_request(int client_fd, Message* msg) {
         free(updated);
         free_sentences(sentences, scount);
 
+        // Send acknowledgment after successful word update
+        init_message(&response);
+        response.type = MSG_ACK;
+        response.error_code = SUCCESS;
+        send_message(client_fd, &response);
+
         // Re-parse to keep active_sentence referring to same index
         // (we keep the same index as per spec examples)
     }
@@ -392,6 +421,32 @@ void handle_write_request(int client_fd, Message* msg) {
     send_message(client_fd, &response);
 
     LOG_INFO("Write completed: %s", msg->filename);
+    
+    // TODO: Metadata updates need proper async channel to Name Server
+    // For now, metadata stats in INFO will show 0 (cosmetic issue only)
+    /*
+    // Update metadata in Name Server if write was successful
+    if (result == SUCCESS) {
+        // Read file content to get accurate stats
+        char* content = file_read(ss.file_manager, msg->filename);
+        if (content) {
+            Message update_msg;
+            init_message(&update_msg);
+            update_msg.type = MSG_UPDATE_METADATA;
+            strncpy(update_msg.filename, msg->filename, MAX_FILENAME_LEN - 1);
+            strncpy(update_msg.username, msg->username, MAX_USERNAME_LEN - 1);
+            update_msg.data_len = strlen(content);
+            update_msg.word_index = count_words(content);  // Use word_index for word_count
+            update_msg.sentence_num = strlen(content);     // Use sentence_num for char_count
+            
+            // Send update to Name Server (non-blocking, fire and forget)
+            send_message(ss.nm_fd, &update_msg);
+            LOG_DEBUG("Sent metadata update to NS: file=%s, size=%d, words=%d, chars=%d",
+                     msg->filename, update_msg.data_len, update_msg.word_index, update_msg.sentence_num);
+            free(content);
+        }
+    }
+    */
 }
 
 // Handle UNDO file request

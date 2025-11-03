@@ -1,4 +1,5 @@
 #include "../include/file_manager.h"
+#include "../include/common.h"
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -122,7 +123,13 @@ char* apply_word_update(const char* sentence, int word_index, const char* new_co
     char** words;
     int word_count = parse_words(sentence, &words);
     
-    if (word_index < 0 || word_index > word_count + 1) {
+    LOG_DEBUG("apply_word_update: sentence='%s', word_index=%d, word_count=%d, new_content='%s'", 
+              sentence ? sentence : "(null)", word_index, word_count, new_content);
+    
+    // word_index is 1-based: 1 = first word, 2 = second word, etc.
+    // word_index can be 1..word_count+1 (word_count+1 means append)
+    if (word_index < 1 || word_index > word_count + 1) {
+        LOG_ERROR("Invalid word_index: %d (word_count=%d)", word_index, word_count);
         free_words(words, word_count);
         return NULL;
     }
@@ -132,7 +139,8 @@ char* apply_word_update(const char* sentence, int word_index, const char* new_co
     result[0] = '\0';
     
     for (int i = 0; i < word_count; i++) {
-        if (i == word_index) {
+        // Insert new word before position (i+1) if word_index matches
+        if (i + 1 == word_index) {
             strcat(result, new_content);
             strcat(result, " ");
         }
@@ -142,12 +150,13 @@ char* apply_word_update(const char* sentence, int word_index, const char* new_co
         }
     }
     
-    // Handle append case
+    // Handle append case (word_index == word_count + 1)
     if (word_index == word_count + 1) {
         if (word_count > 0) strcat(result, " ");
         strcat(result, new_content);
     }
     
+    LOG_DEBUG("apply_word_update result: '%s'", result);
     free_words(words, word_count);
     return result;
 }
