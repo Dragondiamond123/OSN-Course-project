@@ -651,6 +651,7 @@ void cmd_exec(char* filename) {
         return;
     }
     
+    // Request SS info from Name Server
     Message msg;
     init_message(&msg);
     msg.type = MSG_EXEC_FILE;
@@ -665,11 +666,77 @@ void cmd_exec(char* filename) {
         return;
     }
     
-    if (response.error_code == SUCCESS) {
-        printf("%s", response.data);
-    } else {
+    if (response.error_code != SUCCESS) {
         printf("Error: %s\n", get_error_string(response.error_code));
+        return;
     }
+    
+    // Connect directly to Storage Server
+    char* ss_ip = response.data;
+    int ss_port = response.data_len;
+    
+    int ss_fd = connect_to_storage_server(ss_ip, ss_port);
+    if (ss_fd < 0) {
+        printf("Error: Failed to connect to Storage Server\n");
+        return;
+    }
+    
+    // Request file content
+    Message read_msg;
+    init_message(&read_msg);
+    read_msg.type = MSG_READ_FILE;
+    strncpy(read_msg.filename, filename, MAX_FILENAME_LEN - 1);
+    strncpy(read_msg.username, client.username, MAX_USERNAME_LEN - 1);
+    
+    if (send_message(ss_fd, &read_msg) < 0) {
+        printf("Error: Failed to send read request\n");
+        close(ss_fd);
+        return;
+    }
+    
+    Message content_response;
+    if (receive_message(ss_fd, &content_response) < 0) {
+        printf("Error: Failed to receive file content\n");
+        close(ss_fd);
+        return;
+    }
+    
+    close(ss_fd);
+    
+    if (content_response.error_code != SUCCESS) {
+        printf("Error: %s\n", get_error_string(content_response.error_code));
+        return;
+    }
+    
+    // Execute each line as a shell command
+    char* content = content_response.data;
+    char* saveptr = NULL;
+    char* line = strtok_r(content, "\n", &saveptr);
+    
+    printf("\n=== Executing Commands ===\n");
+    while (line) {
+        // Trim whitespace
+        while (*line == ' ' || *line == '\t') line++;
+        if (*line == '\0') {
+            line = strtok_r(NULL, "\n", &saveptr);
+            continue;
+        }
+        
+        printf("\n$ %s\n", line);
+        FILE* pipe = popen(line, "r");
+        if (pipe) {
+            char buffer[256];
+            while (fgets(buffer, sizeof(buffer), pipe) != NULL) {
+                printf("%s", buffer);
+            }
+            pclose(pipe);
+        } else {
+            printf("[Command execution failed]\n");
+        }
+        
+        line = strtok_r(NULL, "\n", &saveptr);
+    }
+    printf("\n=== Execution Complete ===\n\n");
 }
 
 // Print help

@@ -148,11 +148,15 @@ int register_with_name_server() {
     init_message(&reg_msg);
     reg_msg.type = MSG_SS_REGISTER;
     
-    // Get local IP
+    // Get local IP from the socket connected to NM
     struct sockaddr_in local_addr;
     socklen_t addr_len = sizeof(local_addr);
-    getsockname(ss.nm_fd, (struct sockaddr*)&local_addr, &addr_len);
-    inet_ntop(AF_INET, &local_addr.sin_addr, reg_msg.client_ip, INET_ADDRSTRLEN);
+    if (getsockname(ss.nm_fd, (struct sockaddr*)&local_addr, &addr_len) == 0) {
+        inet_ntop(AF_INET, &local_addr.sin_addr, reg_msg.client_ip, INET_ADDRSTRLEN);
+    } else {
+        // Fallback to 127.0.0.1
+        strncpy(reg_msg.client_ip, "127.0.0.1", INET_ADDRSTRLEN - 1);
+    }
     
     reg_msg.client_port = ss.nm_port;
     reg_msg.ss_port = ss.client_port;
@@ -361,8 +365,18 @@ void handle_write_request(int client_fd, Message* msg) {
             scount = 1;
         }
         
+        // Special case: writing to new sentence beyond current count
+        if (active_sentence == scount) {
+            // Expand sentences array to include new empty sentence
+            sentences = (char**)realloc(sentences, (scount + 1) * sizeof(char*));
+            sentences[scount] = strdup("");
+            scount++;
+        }
+        
         if (active_sentence < 0 || active_sentence >= scount) {
             init_message(&response); response.type = MSG_ERROR; response.error_code = ERR_INVALID_INDEX;
+            snprintf(response.data, MAX_CONTENT_LEN, "Invalid sentence index: %d (file has %d sentences)", 
+                    active_sentence, scount);
             send_message(client_fd, &response);
             free_sentences(sentences, scount);
             continue;
@@ -422,9 +436,6 @@ void handle_write_request(int client_fd, Message* msg) {
 
     LOG_INFO("Write completed: %s", msg->filename);
     
-    // TODO: Metadata updates need proper async channel to Name Server
-    // For now, metadata stats in INFO will show 0 (cosmetic issue only)
-    /*
     // Update metadata in Name Server if write was successful
     if (result == SUCCESS) {
         // Read file content to get accurate stats
@@ -446,7 +457,6 @@ void handle_write_request(int client_fd, Message* msg) {
             free(content);
         }
     }
-    */
 }
 
 // Handle UNDO file request
@@ -464,6 +474,24 @@ void handle_undo_request(int fd, Message* msg) {
     if (result == SUCCESS) {
         snprintf(response.data, MAX_CONTENT_LEN, "Undo successful");
         LOG_INFO("Undo performed: %s", msg->filename);
+        
+        // Send metadata update to NS after successful undo
+        char* content = file_read(ss.file_manager, msg->filename);
+        if (content) {
+            Message update_msg;
+            init_message(&update_msg);
+            update_msg.type = MSG_UPDATE_METADATA;
+            strncpy(update_msg.filename, msg->filename, MAX_FILENAME_LEN - 1);
+            update_msg.data_len = strlen(content);
+            update_msg.word_index = count_words(content);  // Use word_index for word_count
+            update_msg.sentence_num = strlen(content);     // Use sentence_num for char_count
+            
+            // Send update to Name Server (non-blocking, fire and forget)
+            send_message(ss.nm_fd, &update_msg);
+            LOG_DEBUG("Sent metadata update to NS after UNDO: file=%s, size=%d, words=%d, chars=%d",
+                     msg->filename, update_msg.data_len, update_msg.word_index, update_msg.sentence_num);
+            free(content);
+        }
     } else {
         snprintf(response.data, MAX_CONTENT_LEN, "Undo failed: %s",
                 get_error_string(result));
@@ -502,6 +530,24 @@ void handle_nm_request(Message* msg) {
         case MSG_DELETE_FILE:
             handle_delete_request(ss.nm_fd, msg);
             break;
+        case MSG_GET_FILE_STATS: {
+            Message response;
+            init_message(&response);
+            response.type = MSG_ACK;
+            
+            char* content = file_read(ss.file_manager, msg->filename);
+            if (content) {
+                response.error_code = SUCCESS;
+                response.data_len = strlen(content);
+                response.word_index = count_words(content);
+                response.sentence_num = strlen(content);
+                free(content);
+            } else {
+                response.error_code = ERR_FILE_NOT_FOUND;
+            }
+            send_message(ss.nm_fd, &response);
+            break;
+        }
         default:
             LOG_ERROR("Unknown NM message type: %d", msg->type);
             break;

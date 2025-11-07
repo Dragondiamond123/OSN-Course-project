@@ -1,8 +1,32 @@
 # Manual Testing Guide - LangOS File System
 
 ## Current Status
-✓ **Name Server** running (PID: 6684, port 8080)  
-✓ **Storage Server** running (PID: 6731, port 8081)  
+✓ **Name Server** running (PID: 25210, port 8080)  
+✓ **Storage Server** running (PID: 31206, port 8081)  
+
+---
+
+## ⚠️ IMPORTANT: Sentence Delimiters
+
+**Sentences are separated by punctuation: `.` `,` `!` `?`**
+
+- ✅ `echo hello.` → ONE sentence
+- ✅ `echo hello. date.` → TWO sentences
+- ❌ `echo hello date` → ONE sentence (no delimiter!)
+
+**When writing to different sentence numbers:**
+```
+WRITE file.txt 0
+1 first
+2 sentence.    <-- MUST end with punctuation!
+ETIRW
+
+WRITE file.txt 1
+1 second.      <-- This creates sentence 1
+ETIRW
+```
+
+**Without punctuation, they merge into one sentence!**
 
 ---
 
@@ -154,11 +178,82 @@ tail -50 logs/storage_server.log
 ```
 WRITE testfile.txt 0
 10 mistake
+11 here
 ETIRW
+INFO testfile.txt
+```
+Expected: Shows more words/chars
+
+```
 UNDO testfile.txt
+INFO testfile.txt
+```
+Expected: Word/char counts should decrease (reverted to previous version)
+
+```
 READ testfile.txt
 ```
-Expected: The word "mistake" should be removed (reverted to previous version)
+Expected: The words "mistake here" should be removed
+
+### EXEC with Multiple Sentences:
+
+**CRITICAL:** Each sentence MUST end with `.` or `!` or `?` to be treated as separate!
+
+```
+CREATE commands.txt
+WRITE commands.txt 0
+1 echo
+2 Hello.
+ETIRW
+```
+✅ **Correct:** Sentence 0 = `echo Hello.` (ends with `.`)
+
+```
+WRITE commands.txt 1
+1 date.
+ETIRW
+```
+✅ **Correct:** Sentence 1 = `date.` (ends with `.`)
+
+```
+WRITE commands.txt 2
+1 pwd.
+ETIRW
+```
+✅ **Correct:** Sentence 2 = `pwd.` (ends with `.`)
+
+```
+READ commands.txt
+```
+Expected: `echo Hello. date. pwd.`
+
+```
+EXEC commands.txt
+```
+Expected: Executes all three commands:
+```
+$ echo Hello.
+Hello.
+
+$ date.
+[current date/time]
+
+$ pwd.
+[current directory]
+```
+
+**Common Mistake:**
+```
+WRITE commands.txt 0
+1 echo
+2 Hello      <-- NO PUNCTUATION!
+ETIRW
+
+WRITE commands.txt 1
+1 world.     <-- This gets MERGED with sentence 0!
+ETIRW
+```
+Result: File contains `echo Hello world.` as ONE sentence, not two!
 
 ### DELETE (owner only):
 ```
