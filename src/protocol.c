@@ -1,6 +1,6 @@
 #include "../include/protocol.h"
 #include <sys/socket.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Initialize message with default values
 void init_message(Message* msg) {
     memset(msg, 0, sizeof(Message));
@@ -73,3 +73,4 @@ int receive_message(int socket_fd, Message* msg) {
     LOG_DEBUG("Received message type %d, size %d bytes", msg->type, total_received);
     return 0;
 }
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------

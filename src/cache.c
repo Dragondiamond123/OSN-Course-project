@@ -1,7 +1,7 @@
 #include "../include/cache.h"
 #include <stdlib.h>
 #include <string.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Hash function for cache
 static unsigned int hash(const char* key) {
     unsigned int hash = 5381;
@@ -165,3 +165,4 @@ void cache_destroy(LRUCache* cache) {
     pthread_mutex_destroy(&cache->lock);
     free(cache);
 }
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------

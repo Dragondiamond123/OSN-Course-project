@@ -3,7 +3,7 @@
 #include "../include/file_manager.h"
 #include <signal.h>
 #include <stdarg.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Storage Server State
 typedef struct {
     int nm_fd;  // Connection to Name Server
@@ -699,4 +699,5 @@ int main(int argc, char* argv[]) {
     printf("\n[SS] Storage Server shut down gracefully\n");
     return 0;
 }
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------
 

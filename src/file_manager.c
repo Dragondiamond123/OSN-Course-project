@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Create file manager
 FileManager* create_file_manager(const char* storage_path) {
     FileManager* fm = (FileManager*)malloc(sizeof(FileManager));
@@ -647,3 +647,4 @@ void file_manager_destroy(FileManager* fm) {
     pthread_mutex_destroy(&fm->lock);
     free(fm);
 }
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------

@@ -1,7 +1,7 @@
 #include "../include/common.h"
 #include <stdarg.h>
 #include <time.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Error code to string mapping
 const char* get_error_string(int error_code) {
     switch(error_code) {
@@ -87,3 +87,4 @@ char* get_timestamp_string() {
     strftime(buffer, 26, "%Y-%m-%d %H:%M:%S", tm_info);
     return buffer;
 }
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------

@@ -3,7 +3,7 @@
 #include <signal.h>
 #include <ctype.h>
 #include <sys/time.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Client State
 typedef struct {
     int nm_fd;
@@ -1082,3 +1082,4 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------

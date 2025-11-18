@@ -1,7 +1,7 @@
 #include "../include/trie.h"
 #include <stdlib.h>
 #include <string.h>
-
+//---------------------------------------------------------llm code starts here ---------------------------------------------------------
 // Create a new trie node
 static TrieNode* create_trie_node() {
     TrieNode* node = (TrieNode*)malloc(sizeof(TrieNode));
@@ -180,3 +180,4 @@ void trie_destroy(Trie* trie) {
     pthread_mutex_destroy(&trie->lock);
     free(trie);
 }
+//---------------------------------------------------------llm code ends here -----------------------------------------------------------
