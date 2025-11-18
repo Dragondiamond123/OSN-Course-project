@@ -263,3 +263,77 @@
 [2025-11-18 16:18:46] WRITE request: file=12.txt sentence=0 user=alice from :0
 [2025-11-18 16:18:58] READ request: file=12.txt user=alice from :0
 [2025-11-18 16:19:10] READ request: file=12.txt user=alice from :0
+[2025-11-18 17:34:25] SS_REGISTER from 127.0.0.1:8080
+[2025-11-18 17:34:48] CLIENT_REGISTER user=alice from 127.0.0.1:34508
+[2025-11-18 17:34:53] CREATE request: file=bvuriev user=alice from :0
+[2025-11-18 17:35:00] CREATE request: file=hi.py user=alice from :0
+[2025-11-18 17:35:10] DELETE file=hi.py user=alice
+[2025-11-18 17:36:01] DELETE file=bvuriew user=alice
+[2025-11-18 17:36:14] DELETE file=bvuriev user=alice
+[2025-11-18 17:36:22] CREATE request: file=1.txt user=alice from :0
+[2025-11-18 17:36:28] DELETE file=1.txt user=alice
+[2025-11-18 17:36:34] CREATE request: file=1.txt user=alice from :0
+[2025-11-18 17:36:39] VIEW user=alice flags=0
+[2025-11-18 17:36:49] DELETE file=12.txt user=alice
+[2025-11-18 17:36:52] VIEW user=alice flags=0
+[2025-11-18 17:37:03] VIEW user=alice flags=1
+[2025-11-18 17:37:54] CLIENT_REGISTER user=bob from 127.0.0.1:44046
+[2025-11-18 17:37:57] VIEW user=bob flags=0
+[2025-11-18 17:38:06] VIEW user=bob flags=1
+[2025-11-18 17:38:17] VIEW user=bob flags=2
+[2025-11-18 17:38:25] VIEW user=bob flags=3
+[2025-11-18 17:38:39] WRITE request: file=1.txt sentence=0 user=bob from :0
+[2025-11-18 17:38:48] CLIENT_REGISTER user=alice from 127.0.0.1:54794
+[2025-11-18 17:38:55] WRITE request: file=1.txt sentence=0 user=alice from :0
+[2025-11-18 17:39:09] READ request: file=1.txt user=alice from :0
+[2025-11-18 17:39:18] READ request: file=1.txt user=alice from :0
+[2025-11-18 17:39:29] VIEW user=alice flags=0
+[2025-11-18 17:40:26] DELETE file=hardtest9.txt user=alice
+[2025-11-18 17:40:41] SS_REGISTER from 127.0.0.1:8080
+[2025-11-18 17:41:00] DELETE file=hardtest9.txt user=alice
+[2025-11-18 17:41:13] DELETE file=hardtest8.txt user=alice
+[2025-11-18 17:41:18] DELETE file=hardtest7.txt user=alice
+[2025-11-18 17:41:23] DELETE file=hardtest6.txt user=alice
+[2025-11-18 17:41:27] DELETE file=hardtest5.txt user=alice
+[2025-11-18 17:41:34] DELETE file=hardtest4.txt user=alice
+[2025-11-18 17:41:38] DELETE file=hardtest3.txt user=alice
+[2025-11-18 17:41:43] DELETE file=hardtest2.txt user=alice
+[2025-11-18 17:41:47] DELETE file=hardtest1.txt user=alice
+[2025-11-18 17:41:53] DELETE file=hardtest.txt user=alice
+[2025-11-18 17:41:56] VIEW user=alice flags=0
+[2025-11-18 17:42:08] DELETE file=10.txt user=alice
+[2025-11-18 17:42:16] DELETE file=feww.txt user=alice
+[2025-11-18 17:42:25] DELETE file=regerge.txt user=alice
+[2025-11-18 17:42:39] DELETE file=rgerge.txt user=alice
+[2025-11-18 17:42:46] DELETE file=5.txt user=alice
+[2025-11-18 17:42:55] DELETE file=commands.txt user=alice
+[2025-11-18 17:43:01] DELETE file=delim.txt user=alice
+[2025-11-18 17:43:12] DELETE file=exec_test.txt user=alice
+[2025-11-18 17:43:18] DELETE file=11.txt user=alice
+[2025-11-18 17:43:21] VIEW user=alice flags=0
+[2025-11-18 17:43:29] DELETE file=wfwf.txt user=alice
+[2025-11-18 17:43:37] DELETE file=dreg. user=alice
+[2025-11-18 17:43:50] DELETE file=rgerg.txt user=alice
+[2025-11-18 17:43:57] DELETE file=test1.txt user=alice
+[2025-11-18 17:44:07] DELETE file=shared.txt user=alice
+[2025-11-18 17:44:17] DELETE file=multiworld.txt user=alice
+[2025-11-18 17:44:23] VIEW user=alice flags=0
+[2025-11-18 17:44:34] DELETE file=multiword.txt user=alice
+[2025-11-18 17:44:37] VIEW user=alice flags=0
+[2025-11-18 17:44:40] VIEW user=alice flags=0
+[2025-11-18 17:44:47] VIEW user=alice flags=2
+[2025-11-18 17:44:51] VIEW user=alice flags=1
+[2025-11-18 17:45:19] DELETE file=feww.txt user=alice
+[2025-11-18 17:45:36] DELETE file=hi.txt user=alice
+[2025-11-18 17:45:47] DELETE file=wfwf.txt user=alice
+[2025-11-18 17:46:13] CREATE request: file=1.txt user=alice from :0
+[2025-11-18 17:46:19] DELETE file=1.txt user=alice
+[2025-11-18 17:46:24] CREATE request: file=1.txt user=alice from :0
+[2025-11-18 17:46:32] DELETE file=1.txt user=alice
+[2025-11-18 17:47:15] CLIENT_REGISTER user=fvrer from 127.0.0.1:50416
+[2025-11-18 17:47:34] CLIENT_REGISTER user=alice from 127.0.0.1:57194
+[2025-11-18 17:47:38] CREATE request: file=1.txt user=alice from :0
+[2025-11-18 17:47:48] VIEW user=alice flags=0
+[2025-11-18 17:47:52] VIEW user=alice flags=1
+[2025-11-18 17:47:57] VIEW user=alice flags=3
+[2025-11-18 17:48:02] VIEW user=alice flags=3

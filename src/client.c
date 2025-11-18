@@ -15,7 +15,7 @@ typedef struct {
 
 Client client;
 
-// Helper function to strip quotes and validate .txt extension
+// Helper function to strip quotes from filename
 char* sanitize_filename(char* filename) {
     if (!filename) return NULL;
     
@@ -34,11 +34,6 @@ char* sanitize_filename(char* filename) {
     if (len >= MAX_FILENAME_LEN) len = MAX_FILENAME_LEN - 1;
     strncpy(sanitized, start, len);
     sanitized[len] = '\0';
-    
-    // Check if it ends with .txt - if not, return NULL (reject the filename)
-    if (len < 4 || strcmp(sanitized + len - 4, ".txt") != 0) {
-        return NULL;  // Filename must have .txt extension
-    }
     
     return sanitized;
 }
@@ -195,14 +190,14 @@ void cmd_view(char* args) {
 // CREATE command
 void cmd_create(char* filename) {
     if (!filename) {
-        printf("Usage: CREATE <filename.txt>\n");
+        printf("Usage: CREATE <filename>\n");
         return;
     }
     
-    // Sanitize filename - strips quotes and validates .txt extension
+    // Sanitize filename - strips quotes
     filename = sanitize_filename(filename);
     if (!filename) {
-        printf("Error: Filename must end with .txt extension\n");
+        printf("Error: Invalid filename\n");
         return;
     }
     
@@ -300,11 +295,6 @@ void cmd_read(char* filename) {
 void cmd_write(char* filename, int sentence_num) {
     if (!filename) {
         printf("Usage: WRITE <filename> <sentence_number>\n");
-        return;
-    }
-    const char *dot = strrchr(filename, '.');
-    if (!dot || strcmp(dot, ".txt") != 0) {
-        printf("Error: Only .txt files are allowed (example: file.txt)\n");
         return;
     }
     // Request SS info from NM
@@ -611,7 +601,7 @@ void cmd_info(char* filename) {
     // Sanitize filename
     filename = sanitize_filename(filename);
     if (!filename) {
-        printf("Error: Filename must end with .txt extension\n");
+        printf("Error: Invalid filename\n");
         return;
     }
     
@@ -712,7 +702,7 @@ void cmd_rem_access(char* filename, char* username) {
     // Sanitize filename
     filename = sanitize_filename(filename);
     if (!filename) {
-        printf("Error: Filename must end with .txt extension\n");
+        printf("Error: Invalid filename\n");
         return;
     }
     
@@ -748,7 +738,7 @@ void cmd_exec(char* filename) {
     // Sanitize filename
     filename = sanitize_filename(filename);
     if (!filename) {
-        printf("Error: Filename must end with .txt extension\n");
+        printf("Error: Invalid filename\n");
         return;
     }
     

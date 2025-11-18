@@ -247,3 +247,41 @@
 [2025-11-18 16:18:46] WRITE request: file=12.txt sentence=0 user=alice
 [2025-11-18 16:18:58] READ request: file=12.txt user=
 [2025-11-18 16:19:10] READ request: file=12.txt user=
+[2025-11-18 17:34:25] Registered with NM, ID=1
+[2025-11-18 17:34:53] CREATE request: file=bvuriev owner=alice
+[2025-11-18 17:34:53] CREATE success: file=bvuriev owner=alice
+[2025-11-18 17:35:00] CREATE request: file=hi.py owner=alice
+[2025-11-18 17:35:00] CREATE success: file=hi.py owner=alice
+[2025-11-18 17:35:10] DELETE file=hi.py user=alice
+[2025-11-18 17:36:14] DELETE file=bvuriev user=alice
+[2025-11-18 17:36:28] DELETE file=1.txt user=alice
+[2025-11-18 17:36:34] CREATE request: file=1.txt owner=alice
+[2025-11-18 17:36:34] CREATE success: file=1.txt owner=alice
+[2025-11-18 17:36:49] DELETE file=12.txt user=alice
+[2025-11-18 17:38:55] WRITE request: file=1.txt sentence=0 user=alice
+[2025-11-18 17:39:09] READ request: file=1.txt user=
+[2025-11-18 17:39:18] READ request: file=1.txt user=
+[2025-11-18 17:40:41] Registered with NM, ID=2
+[2025-11-18 17:41:00] DELETE file=hardtest9.txt user=alice
+[2025-11-18 17:41:13] DELETE file=hardtest8.txt user=alice
+[2025-11-18 17:41:18] DELETE file=hardtest7.txt user=alice
+[2025-11-18 17:41:23] DELETE file=hardtest6.txt user=alice
+[2025-11-18 17:41:27] DELETE file=hardtest5.txt user=alice
+[2025-11-18 17:41:34] DELETE file=hardtest4.txt user=alice
+[2025-11-18 17:41:38] DELETE file=hardtest3.txt user=alice
+[2025-11-18 17:41:43] DELETE file=hardtest2.txt user=alice
+[2025-11-18 17:42:16] DELETE file=feww.txt user=alice
+[2025-11-18 17:42:39] DELETE file=rgerge.txt user=alice
+[2025-11-18 17:42:46] DELETE file=5.txt user=alice
+[2025-11-18 17:42:55] DELETE file=commands.txt user=alice
+[2025-11-18 17:43:01] DELETE file=delim.txt user=alice
+[2025-11-18 17:43:29] DELETE file=wfwf.txt user=alice
+[2025-11-18 17:43:50] DELETE file=rgerg.txt user=alice
+[2025-11-18 17:43:57] DELETE file=test1.txt user=alice
+[2025-11-18 17:44:07] DELETE file=shared.txt user=alice
+[2025-11-18 17:44:34] DELETE file=multiword.txt user=alice
+[2025-11-18 17:46:24] CREATE request: file=1.txt owner=alice
+[2025-11-18 17:46:24] CREATE success: file=1.txt owner=alice
+[2025-11-18 17:46:32] DELETE file=1.txt user=alice
+[2025-11-18 17:47:38] CREATE request: file=1.txt owner=alice
+[2025-11-18 17:47:38] CREATE success: file=1.txt owner=alice
