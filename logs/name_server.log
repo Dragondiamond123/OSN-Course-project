@@ -1,287 +1,265 @@
-[2025-11-05 14:31:37] [DEBUG] src/trie.c:47 - Inserted file 'myfile.txt' into trie
-[2025-11-05 14:31:37] [DEBUG] src/trie.c:47 - Inserted file 'exec_test.txt' into trie
-[2025-11-05 14:31:37] [DEBUG] src/trie.c:47 - Inserted file 'demo.txt' into trie
-[2025-11-05 14:31:37] [INFO] src/name_server.c:213 - Name Server initialized on port 8080
-[2025-11-05 14:31:37] [INFO] src/name_server.c:248 - Server socket created and listening on port 8080
-[2025-11-05 14:31:39] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:38610
-[2025-11-05 14:31:39] [DEBUG] src/protocol.c:73 - Received message type 101, size 65904 bytes
-[2025-11-05 14:31:39] [INFO] src/name_server.c:417 - Storage server registration request from 127.0.0.1:8080
-[2025-11-05 14:31:39] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:31:39] [INFO] src/name_server.c:464 - Storage server registered with ID 1
-[2025-11-05 14:31:39] [INFO] src/name_server.c:1068 - Storage server registered, listening for messages
-[2025-11-05 14:31:48] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:38612
-[2025-11-05 14:31:48] [DEBUG] src/protocol.c:73 - Received message type 101, size 65904 bytes
-[2025-11-05 14:31:48] [INFO] src/name_server.c:417 - Storage server registration request from 127.0.0.1:8080
-[2025-11-05 14:31:48] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:31:48] [INFO] src/name_server.c:464 - Storage server registered with ID 2
-[2025-11-05 14:31:48] [INFO] src/name_server.c:1068 - Storage server registered, listening for messages
-[2025-11-05 14:31:48] [ERROR] src/protocol.c:64 - Connection closed while receiving
-[2025-11-05 14:31:48] [INFO] src/name_server.c:1073 - Storage server disconnected
-[2025-11-05 14:31:58] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:36844
-[2025-11-05 14:31:58] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:31:58] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:36844
-[2025-11-05 14:31:58] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:31:58] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:31:59] [DEBUG] src/protocol.c:73 - Received message type 106, size 65904 bytes
-[2025-11-05 14:31:59] [INFO] src/name_server.c:592 - VIEW request: user=alice, flags=0
-[2025-11-05 14:31:59] [DEBUG] src/cache.c:80 - Cache MISS for 'demo.txt'
-[2025-11-05 14:31:59] [DEBUG] src/cache.c:124 - Cache PUT for 'demo.txt'
-[2025-11-05 14:31:59] [DEBUG] src/cache.c:80 - Cache MISS for 'exec_test.txt'
-[2025-11-05 14:31:59] [DEBUG] src/cache.c:124 - Cache PUT for 'exec_test.txt'
-[2025-11-05 14:31:59] [DEBUG] src/cache.c:80 - Cache MISS for 'myfile.txt'
-[2025-11-05 14:31:59] [DEBUG] src/cache.c:124 - Cache PUT for 'myfile.txt'
-[2025-11-05 14:31:59] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:32:00] [DEBUG] src/protocol.c:73 - Received message type 103, size 65904 bytes
-[2025-11-05 14:32:00] [INFO] src/name_server.c:738 - DELETE request: file=myfile.txt, user=alice
-[2025-11-05 14:32:00] [DEBUG] src/cache.c:75 - Cache HIT for 'myfile.txt'
-[2025-11-05 14:32:00] [DEBUG] src/protocol.c:44 - Sent message type 103, size 65904 bytes
-[2025-11-05 14:32:00] [DEBUG] src/cache.c:145 - Cache REMOVE for 'myfile.txt'
-[2025-11-05 14:32:00] [DEBUG] src/trie.c:123 - Deleted file 'myfile.txt' from trie
-[2025-11-05 14:32:00] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:32:00] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
-[2025-11-05 14:32:00] [INFO] src/name_server.c:1077 - Received message from SS, type=202
-[2025-11-05 14:32:01] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
-[2025-11-05 14:32:01] [INFO] src/name_server.c:507 - CREATE request: file=myfile.txt, user=alice
-[2025-11-05 14:32:01] [DEBUG] src/cache.c:80 - Cache MISS for 'myfile.txt'
-[2025-11-05 14:32:01] [ERROR] src/protocol.c:37 - Send error: Bad file descriptor
-[2025-11-05 14:32:01] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:32:02] [DEBUG] src/protocol.c:73 - Received message type 106, size 65904 bytes
-[2025-11-05 14:32:02] [INFO] src/name_server.c:592 - VIEW request: user=alice, flags=0
-[2025-11-05 14:32:02] [DEBUG] src/cache.c:75 - Cache HIT for 'demo.txt'
-[2025-11-05 14:32:02] [DEBUG] src/cache.c:75 - Cache HIT for 'exec_test.txt'
-[2025-11-05 14:32:02] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:32:03] [ERROR] src/protocol.c:64 - Connection closed while receiving
-[2025-11-05 14:32:03] [INFO] src/name_server.c:1111 - Client disconnected
-[2025-11-05 14:32:12] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:39172
-[2025-11-05 14:32:12] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:32:12] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:39172
-[2025-11-05 14:32:12] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:32:12] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:32:13] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
-[2025-11-05 14:32:13] [INFO] src/name_server.c:507 - CREATE request: file=testfile.txt, user=alice
-[2025-11-05 14:32:13] [DEBUG] src/cache.c:80 - Cache MISS for 'testfile.txt'
-[2025-11-05 14:32:13] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
-[2025-11-05 14:32:15] [DEBUG] src/protocol.c:73 - Received message type 103, size 65904 bytes
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:556 - Received SS response, error_code=0
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:559 - Creating metadata for file: testfile.txt
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:562 - Acquired metadata_lock
-[2025-11-05 14:32:15] [DEBUG] src/trie.c:47 - Inserted file 'testfile.txt' into trie
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:570 - Released metadata_lock
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:577 - About to save metadata to disk
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:579 - Metadata saved to disk
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:585 - About to send response to client
-[2025-11-05 14:32:15] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:32:15] [DEBUG] src/name_server.c:587 - Response sent to client
-[2025-11-05 14:32:17] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
-[2025-11-05 14:32:17] [INFO] src/name_server.c:507 - CREATE request: file=testfile.txt, user=alice
-[2025-11-05 14:32:17] [DEBUG] src/cache.c:80 - Cache MISS for 'testfile.txt'
-[2025-11-05 14:32:17] [DEBUG] src/cache.c:124 - Cache PUT for 'testfile.txt'
-[2025-11-05 14:32:17] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:32:19] [ERROR] src/protocol.c:64 - Connection closed while receiving
-[2025-11-05 14:32:19] [INFO] src/name_server.c:1111 - Client disconnected
-[2025-11-05 14:33:22] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:41836
-[2025-11-05 14:33:22] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:33:22] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:41836
-[2025-11-05 14:33:22] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:33:22] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:33:23] [DEBUG] src/protocol.c:73 - Received message type 106, size 65904 bytes
-[2025-11-05 14:33:23] [INFO] src/name_server.c:592 - VIEW request: user=alice, flags=0
-[2025-11-05 14:33:23] [DEBUG] src/cache.c:75 - Cache HIT for 'testfile.txt'
-[2025-11-05 14:33:23] [DEBUG] src/cache.c:75 - Cache HIT for 'demo.txt'
-[2025-11-05 14:33:23] [DEBUG] src/cache.c:75 - Cache HIT for 'exec_test.txt'
-[2025-11-05 14:33:23] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:33:24] [ERROR] src/protocol.c:64 - Connection closed while receiving
-[2025-11-05 14:33:24] [INFO] src/name_server.c:1111 - Client disconnected
-[2025-11-05 14:35:45] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:53994
-[2025-11-05 14:35:45] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:35:45] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:53994
-[2025-11-05 14:35:45] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:35:45] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:35:46] [DEBUG] src/protocol.c:73 - Received message type 103, size 65904 bytes
-[2025-11-05 14:35:46] [INFO] src/name_server.c:738 - DELETE request: file=testfile.txt, user=alice
-[2025-11-05 14:35:46] [DEBUG] src/cache.c:75 - Cache HIT for 'testfile.txt'
-[2025-11-05 14:35:46] [DEBUG] src/protocol.c:44 - Sent message type 103, size 65904 bytes
-[2025-11-05 14:35:46] [DEBUG] src/cache.c:145 - Cache REMOVE for 'testfile.txt'
-[2025-11-05 14:35:46] [DEBUG] src/trie.c:123 - Deleted file 'testfile.txt' from trie
-[2025-11-05 14:35:46] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:35:48] [ERROR] src/protocol.c:66 - Receive error: Connection reset by peer
-[2025-11-05 14:35:48] [INFO] src/name_server.c:1111 - Client disconnected
-[2025-11-05 14:36:12] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:45226
-[2025-11-05 14:36:12] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:36:12] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:45226
-[2025-11-05 14:36:12] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:36:12] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:36:13] [DEBUG] src/protocol.c:73 - Received message type 106, size 65904 bytes
-[2025-11-05 14:36:13] [INFO] src/name_server.c:592 - VIEW request: user=alice, flags=0
-[2025-11-05 14:36:13] [DEBUG] src/cache.c:75 - Cache HIT for 'demo.txt'
-[2025-11-05 14:36:13] [DEBUG] src/cache.c:75 - Cache HIT for 'exec_test.txt'
-[2025-11-05 14:36:13] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:36:14] [ERROR] src/protocol.c:64 - Connection closed while receiving
-[2025-11-05 14:36:14] [INFO] src/name_server.c:1111 - Client disconnected
-[2025-11-05 14:36:26] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:37004
-[2025-11-05 14:36:26] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:36:26] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:37004
-[2025-11-05 14:36:26] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:36:26] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:36:27] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
-[2025-11-05 14:36:27] [INFO] src/name_server.c:507 - CREATE request: file=testfile.txt, user=alice
-[2025-11-05 14:36:27] [DEBUG] src/cache.c:80 - Cache MISS for 'testfile.txt'
-[2025-11-05 14:36:27] [DEBUG] src/protocol.c:44 - Sent message type 102, size 65904 bytes
-[2025-11-05 14:36:29] [DEBUG] src/protocol.c:73 - Received message type 106, size 65904 bytes
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:556 - Received SS response, error_code=0
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:559 - Creating metadata for file: testfile.txt
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:562 - Acquired metadata_lock
-[2025-11-05 14:36:29] [DEBUG] src/trie.c:47 - Inserted file 'testfile.txt' into trie
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:570 - Released metadata_lock
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:577 - About to save metadata to disk
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:579 - Metadata saved to disk
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:585 - About to send response to client
-[2025-11-05 14:36:29] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:36:29] [DEBUG] src/name_server.c:587 - Response sent to client
-[2025-11-05 14:36:30] [ERROR] src/protocol.c:64 - Connection closed while receiving
-[2025-11-05 14:36:30] [INFO] src/name_server.c:1111 - Client disconnected
-[2025-11-05 14:37:12] [INFO] src/name_server.c:1239 - New connection from 127.0.0.1:40496
-[2025-11-05 14:37:12] [DEBUG] src/protocol.c:73 - Received message type 100, size 65904 bytes
-[2025-11-05 14:37:12] [INFO] src/name_server.c:473 - Client registration: user=alice, ip=127.0.0.1:40496
-[2025-11-05 14:37:12] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:37:12] [INFO] src/name_server.c:498 - Client registered: alice
-[2025-11-05 14:37:22] [DEBUG] src/protocol.c:73 - Received message type 102, size 65904 bytes
-[2025-11-05 14:37:22] [INFO] src/name_server.c:507 - CREATE request: file=t.txt, user=alice
-[2025-11-05 14:37:22] [DEBUG] src/cache.c:80 - Cache MISS for 't.txt'
-[2025-11-05 14:37:22] [ERROR] src/protocol.c:37 - Send error: Bad file descriptor
-[2025-11-05 14:37:22] [DEBUG] src/protocol.c:44 - Sent message type 200, size 65904 bytes
-[2025-11-05 14:41:45] [INFO] src/name_server.c:1185 - Shutting down Name Server...
-[2025-11-05 14:44:14] SS_REGISTER from 127.0.0.1:8080
-[2025-11-05 14:44:27] CLIENT_REGISTER user=alice from 127.0.0.1:57594
-[2025-11-05 14:44:27] CREATE file=newfile.txt user=alice
-[2025-11-05 14:44:36] CLIENT_REGISTER user=alice from 127.0.0.1:39660
-[2025-11-05 14:44:36] INFO file=newfile.txt user=alice
-[2025-11-05 14:44:36] WRITE_ROUTE file=newfile.txt user=alice
-[2025-11-05 14:45:09] CLIENT_REGISTER user=alice from 127.0.0.1:53694
-[2025-11-05 14:45:09] CREATE file=test1.txt user=alice
-[2025-11-05 14:45:09] CREATE file=test2.txt user=alice
-[2025-11-05 14:45:09] VIEW user=alice flags=0
-[2025-11-05 14:45:09] DELETE file=test1.txt user=alice
-[2025-11-05 14:45:09] VIEW user=alice flags=0
-[2025-11-05 14:45:26] CLIENT_REGISTER user=alice from 127.0.0.1:34062
-[2025-11-05 14:45:26] READ file=demo.txt user=alice
-[2025-11-05 14:45:49] CLIENT_REGISTER user=alice from 127.0.0.1:45642
-[2025-11-05 14:45:49] VIEW user=alice flags=0
-[2025-11-05 14:45:49] CREATE file=final_test.txt user=alice
-[2025-11-05 14:45:49] VIEW user=alice flags=0
-[2025-11-05 14:45:49] DELETE file=test2.txt user=alice
-[2025-11-05 14:45:49] VIEW user=alice flags=0
-[2025-11-05 14:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:54980
-[2025-11-05 14:47:00] CREATE file=1.txt user=alice
-[2025-11-05 14:47:07] VIEW user=alice flags=0
-[2025-11-05 14:47:13] VIEW user=alice flags=2
-[2025-11-05 14:47:23] WRITE_ROUTE file=1.txt user=alice
-[2025-11-05 14:47:41] READ file=1.txt user=alice
-[2025-11-05 14:47:51] INFO file=1.txt user=alice
-[2025-11-05 14:48:13] WRITE_ROUTE file=1.txt user=alice
-[2025-11-05 14:48:38] READ file=1.txt user=alice
-[2025-11-05 14:49:37] INFO file=1.txt user=alice
-[2025-11-05 14:49:57] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 14:50:03] CREATE file=2.txt user=alice
-[2025-11-05 14:50:09] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 14:50:38] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 14:50:54] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 14:54:03] SS_REGISTER from 127.0.0.1:8080
-[2025-11-05 14:55:20] CLIENT_REGISTER user=alice from 127.0.0.1:44346
-[2025-11-05 14:55:31] DELETE file=1.txt user=alice
-[2025-11-05 14:55:37] DELETE file=2.txt user=alice
-[2025-11-05 14:55:47] DELETE file=final_exec.txt user=alice
-[2025-11-05 14:56:02] DELETE file=exec_test.txt user=alice
-[2025-11-05 14:56:20] DELETE file=final_test.txt user=alice
-[2025-11-05 14:56:41] CREATE file=1.txt user=alice
-[2025-11-05 14:56:46] VIEW user=alice flags=0
-[2025-11-05 14:56:54] DELETE file=demo.txt user=alice
-[2025-11-05 14:56:58] VIEW user=alice flags=0
-[2025-11-05 14:57:06] DELETE file=newfile.txt user=alice
-[2025-11-05 14:57:14] DELETE file=testfile.txt user=alice
-[2025-11-05 14:57:17] VIEW user=alice flags=0
-[2025-11-05 14:57:36] WRITE_ROUTE file=1.txt user=alice
-[2025-11-05 14:57:58] WRITE_ROUTE file=1.txt user=alice
-[2025-11-05 14:58:09] WRITE_ROUTE file=1.txt user=alice
-[2025-11-05 14:58:19] CREATE file=1.txt user=alice
-[2025-11-05 14:58:53] CLIENT_REGISTER user=alice from 127.0.0.1:34878
-[2025-11-05 14:58:57] CREATE file=1.txt user=alice
-[2025-11-05 14:59:00] VIEW user=alice flags=0
-[2025-11-05 14:59:09] CREATE file=2.txt user=alice
-[2025-11-05 14:59:22] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 14:59:34] CREATE file=3.txt user=alice
-[2025-11-05 14:59:43] WRITE_ROUTE file=3.txt user=alice
-[2025-11-05 15:00:47] SS_REGISTER from 127.0.0.1:8080
-[2025-11-05 15:01:10] CLIENT_REGISTER user=alice from 127.0.0.1:53182
-[2025-11-05 15:01:10] CREATE file=test_undo.txt user=alice
-[2025-11-05 15:01:10] WRITE_ROUTE file=test_undo.txt user=alice
-[2025-11-05 15:01:10] INFO file=test_undo.txt user=alice
-[2025-11-05 15:01:17] CLIENT_REGISTER user=alice from 127.0.0.1:53196
-[2025-11-05 15:01:18] CREATE file=test99.txt user=alice
-[2025-11-05 15:02:03] CLIENT_REGISTER user=alice from 127.0.0.1:52026
-[2025-11-05 15:02:09] CREATE file=1.txt user=alice
-[2025-11-05 15:02:17] CREATE file=2.txt user=alice
-[2025-11-05 15:02:23] CREATE file=3.txt user=alice
-[2025-11-05 15:02:27] CREATE file=4.txt user=alice
-[2025-11-05 15:02:33] DELETE file=1.txt user=alice
-[2025-11-05 15:02:37] DELETE file=2.txt user=alice
-[2025-11-05 15:02:42] DELETE file=3.txt user=alice
-[2025-11-05 15:02:51] WRITE_ROUTE file=4.txt user=alice
-[2025-11-05 15:03:15] INFO file=4.txt user=alice
-[2025-11-05 15:03:43] WRITE_ROUTE file=4.txt user=alice
-[2025-11-05 15:04:02] INFO file=4.txt user=alice
-[2025-11-05 15:04:17] INFO file=4.txt user=alice
-[2025-11-05 15:05:31] CREATE file=commands.txt user=alice
-[2025-11-05 15:05:42] WRITE_ROUTE file=commands.txt user=alice
-[2025-11-05 15:06:01] WRITE_ROUTE file=commands.txt user=alice
-[2025-11-05 15:06:34] WRITE_ROUTE file=commands.txt user=alice
-[2025-11-05 15:09:56] CLIENT_REGISTER user=alice from 127.0.0.1:46896
-[2025-11-05 15:12:14] CREATE file=5.txt user=alice
-[2025-11-05 15:12:28] WRITE_ROUTE file=5.txt user=alice
-[2025-11-05 15:13:13] WRITE_ROUTE file=5.txt user=alice
-[2025-11-05 15:13:34] WRITE_ROUTE file=5.txt user=alice
-[2025-11-05 15:13:57] READ file=5.txt user=alice
-[2025-11-05 15:38:40] CLIENT_REGISTER user=alice from 127.0.0.1:44536
-[2025-11-05 15:40:37] CLIENT_REGISTER user=alice from 127.0.0.1:36186
-[2025-11-05 15:40:56] CLIENT_REGISTER user=alice from 127.0.0.1:52980
-[2025-11-05 15:40:57] READ file=5.txt user=alice
-[2025-11-05 15:41:43] CLIENT_REGISTER user=alice from 127.0.0.1:59450
-[2025-11-05 15:41:43] CREATE file=final.txt user=alice
-[2025-11-05 15:41:44] WRITE_ROUTE file=final.txt user=alice
-[2025-11-05 15:41:45] INFO file=final.txt user=alice
-[2025-11-05 15:41:46] READ file=final.txt user=alice
-[2025-11-05 15:41:48] READ file=final.txt user=alice
-[2025-11-05 15:41:50] WRITE_ROUTE file=final.txt user=alice
-[2025-11-05 15:41:52] INFO file=final.txt user=alice
-[2025-11-05 15:41:53] INFO file=final.txt user=alice
-[2025-11-05 15:41:53] DELETE file=final.txt user=alice
-[2025-11-05 15:41:54] VIEW user=alice flags=0
-[2025-11-05 15:42:00] CLIENT_REGISTER user=alice from 127.0.0.1:38300
-[2025-11-05 15:42:00] CREATE file=final.txt user=alice
-[2025-11-05 15:42:01] WRITE_ROUTE file=final.txt user=alice
-[2025-11-05 15:42:02] INFO file=final.txt user=alice
-[2025-11-05 15:42:03] READ file=final.txt user=alice
-[2025-11-05 15:42:05] READ file=final.txt user=alice
-[2025-11-05 15:42:07] WRITE_ROUTE file=final.txt user=alice
-[2025-11-05 15:42:09] INFO file=final.txt user=alice
-[2025-11-05 15:42:10] INFO file=final.txt user=alice
-[2025-11-05 15:42:10] DELETE file=final.txt user=alice
-[2025-11-05 15:42:11] VIEW user=alice flags=0
-[2025-11-05 15:45:44] CLIENT_REGISTER user=alice from 127.0.0.1:54776
-[2025-11-05 15:45:50] DELETE file=4.txt user=alice
-[2025-11-05 15:45:56] DELETE file=5.txt user=alice
-[2025-11-05 15:46:07] DELETE file=commands.txt user=alice
-[2025-11-05 15:46:14] CREATE file=1.txt user=alice
-[2025-11-05 15:46:37] WRITE_ROUTE file=1.txt user=alice
-[2025-11-05 15:47:00] READ file=1.txt user=alice
-[2025-11-05 15:47:08] INFO file=1.txt user=alice
-[2025-11-05 15:47:27] CREATE file=2.txt user=alice
-[2025-11-05 15:47:33] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 15:48:06] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 15:48:24] WRITE_ROUTE file=2.txt user=alice
-[2025-11-05 15:48:38] READ file=2.txt user=alice
-[2025-11-05 15:49:49] DELETE file=2.txt user=alice
-[2025-11-05 15:49:51] VIEW user=alice flags=0
-[2025-11-05 15:50:00] DELETE file=test99.txt user=alice
-[2025-11-05 15:50:11] DELETE file=test_undo.txt user=alice
-[2025-11-05 15:50:26] READ file=1.txt user=alice
+[2025-11-10 22:40:10] [INFO] src/name_server.c:213 - Name Server initialized on port 8080
+[2025-11-10 22:40:10] [INFO] src/name_server.c:248 - Server socket created and listening on port 8080
+[2025-11-10 22:40:11] [INFO] src/name_server.c:1238 - New connection from 127.0.0.1:50166
+[2025-11-10 22:40:11] [INFO] src/name_server.c:417 - Storage server registration request from 127.0.0.1:8080
+[2025-11-10 22:40:11] [INFO] src/name_server.c:476 - Storage server registered with ID 1
+[2025-11-10 22:40:11] [INFO] src/name_server.c:1067 - Storage server registered, listening for messages
+[2025-11-11 13:23:36] [INFO] src/name_server.c:1184 - Shutting down Name Server...
+[2025-11-13 23:45:21] SS_REGISTER from 127.0.0.1:8087
+[2025-11-13 23:45:32] SS_REGISTER from 127.0.0.1:8087
+[2025-11-13 23:46:01] CLIENT_REGISTER user=alice from 127.0.0.1:40218
+[2025-11-13 23:47:47] CLIENT_REGISTER user=testuser from 127.0.0.1:39078
+[2025-11-13 23:47:47] CREATE request: file=test.txt user=testuser from :0
+[2025-11-13 23:47:47] VIEW user=testuser flags=0
+[2025-11-13 23:48:34] SS_REGISTER from 127.0.0.1:8087
+[2025-11-13 23:52:42] SS_REGISTER from 127.0.0.1:8089
+[2025-11-13 23:52:43] CLIENT_REGISTER user=testuser from 127.0.0.1:39450
+[2025-11-13 23:52:43] CREATE request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:52:43] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-13 23:52:43] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:53:16] SS_REGISTER from 127.0.0.1:8089
+[2025-11-13 23:53:17] CLIENT_REGISTER user=testuser from 127.0.0.1:46308
+[2025-11-13 23:53:17] CREATE request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:53:17] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-13 23:53:17] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:53:34] SS_REGISTER from 127.0.0.1:8089
+[2025-11-13 23:53:43] CLIENT_REGISTER user=testuser from 127.0.0.1:60330
+[2025-11-13 23:53:43] CREATE request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:53:43] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-13 23:53:43] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:58:35] SS_REGISTER from 127.0.0.1:9000
+[2025-11-13 23:58:37] CLIENT_REGISTER user=testuser from 127.0.0.1:39636
+[2025-11-13 23:58:37] CREATE request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:58:37] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-13 23:58:37] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:58:38] CLIENT_REGISTER user=testuser from 127.0.0.1:39648
+[2025-11-13 23:58:38] WRITE request: file=mouse.txt sentence=1 user=testuser from :0
+[2025-11-13 23:58:38] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:58:39] CLIENT_REGISTER user=testuser from 127.0.0.1:39660
+[2025-11-13 23:58:39] WRITE request: file=mouse.txt sentence=2 user=testuser from :0
+[2025-11-13 23:58:40] CLIENT_REGISTER user=testuser from 127.0.0.1:39672
+[2025-11-13 23:58:40] WRITE request: file=mouse.txt sentence=1 user=testuser from :0
+[2025-11-13 23:58:40] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:58:41] CLIENT_REGISTER user=testuser from 127.0.0.1:39678
+[2025-11-13 23:58:41] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-13 23:58:41] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:58:42] CLIENT_REGISTER user=testuser from 127.0.0.1:39686
+[2025-11-13 23:58:42] WRITE request: file=mouse.txt sentence=1 user=testuser from :0
+[2025-11-13 23:58:42] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:59:09] SS_REGISTER from 127.0.0.1:9010
+[2025-11-13 23:59:23] CLIENT_REGISTER user=testuser from 127.0.0.1:40960
+[2025-11-13 23:59:23] CREATE request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:59:23] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-13 23:59:23] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:59:23] WRITE request: file=mouse.txt sentence=1 user=testuser from :0
+[2025-11-13 23:59:23] READ request: file=mouse.txt user=testuser from :0
+[2025-11-13 23:59:45] CLIENT_REGISTER user=testuser from 127.0.0.1:38894
+[2025-11-13 23:59:45] CREATE request: file=test_write_new.txt user=testuser from :0
+[2025-11-13 23:59:45] WRITE request: file=test_write_new.txt sentence=0 user=testuser from :0
+[2025-11-13 23:59:45] READ request: file=test_write_new.txt user=testuser from :0
+[2025-11-14 00:00:53] CLIENT_REGISTER user=testuser from 127.0.0.1:42998
+[2025-11-14 00:00:53] VIEW user=testuser flags=0
+[2025-11-14 00:01:00] CLIENT_REGISTER user=testuser from 127.0.0.1:55892
+[2025-11-14 00:01:00] CREATE request: file=write_test_final.txt user=testuser from :0
+[2025-11-14 00:01:00] WRITE request: file=write_test_final.txt sentence=0 user=testuser from :0
+[2025-11-14 00:01:00] READ request: file=write_test_final.txt user=testuser from :0
+[2025-11-14 00:01:10] CLIENT_REGISTER user=testuser from 127.0.0.1:45064
+[2025-11-14 00:01:10] CREATE request: file=write_final2.txt user=testuser from :0
+[2025-11-14 00:01:10] WRITE request: file=write_final2.txt sentence=0 user=testuser from :0
+[2025-11-14 00:01:10] READ request: file=write_final2.txt user=testuser from :0
+[2025-11-14 00:01:20] CLIENT_REGISTER user=testuser from 127.0.0.1:55884
+[2025-11-14 00:01:20] WRITE request: file=write_final2.txt sentence=1 user=testuser from :0
+[2025-11-14 00:01:20] READ request: file=write_final2.txt user=testuser from :0
+[2025-11-14 00:01:28] CLIENT_REGISTER user=testuser from 127.0.0.1:59916
+[2025-11-14 00:01:28] WRITE request: file=write_final2.txt sentence=2 user=testuser from :0
+[2025-11-14 00:01:38] CLIENT_REGISTER user=testuser from 127.0.0.1:57474
+[2025-11-14 00:01:38] READ request: file=write_final2.txt user=testuser from :0
+[2025-11-14 00:01:38] WRITE request: file=write_final2.txt sentence=4 user=testuser from :0
+[2025-11-14 00:02:36] SS_REGISTER from 127.0.0.1:9020
+[2025-11-14 00:02:47] CLIENT_REGISTER user=testuser from 127.0.0.1:50662
+[2025-11-14 00:02:47] CREATE request: file=mouse.txt user=testuser from :0
+[2025-11-14 00:02:47] WRITE request: file=mouse.txt sentence=0 user=testuser from :0
+[2025-11-14 00:02:47] READ request: file=mouse.txt user=testuser from :0
+[2025-11-14 00:02:47] WRITE request: file=mouse.txt sentence=1 user=testuser from :0
+[2025-11-14 00:02:47] READ request: file=mouse.txt user=testuser from :0
+[2025-11-14 00:03:03] CLIENT_REGISTER user=user1 from 127.0.0.1:46348
+[2025-11-14 00:03:03] CREATE request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:03:03] WRITE request: file=spec_test.txt sentence=0 user=user1 from :0
+[2025-11-14 00:03:03] READ request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:03:11] CLIENT_REGISTER user=user1 from 127.0.0.1:46358
+[2025-11-14 00:03:11] WRITE request: file=spec_test.txt sentence=1 user=user1 from :0
+[2025-11-14 00:03:11] READ request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:03:20] CLIENT_REGISTER user=user1 from 127.0.0.1:50692
+[2025-11-14 00:03:20] WRITE request: file=spec_test.txt sentence=1 user=user1 from :0
+[2025-11-14 00:03:20] READ request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:03:32] CLIENT_REGISTER user=user1 from 127.0.0.1:48382
+[2025-11-14 00:03:32] WRITE request: file=spec_test.txt sentence=0 user=user1 from :0
+[2025-11-14 00:03:32] READ request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:03:40] CLIENT_REGISTER user=user1 from 127.0.0.1:60044
+[2025-11-14 00:03:40] WRITE request: file=spec_test.txt sentence=0 user=user1 from :0
+[2025-11-14 00:03:40] READ request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:03:50] CLIENT_REGISTER user=user1 from 127.0.0.1:37128
+[2025-11-14 00:03:50] WRITE request: file=spec_test.txt sentence=3 user=user1 from :0
+[2025-11-14 00:04:10] CLIENT_REGISTER user=user1 from 127.0.0.1:46494
+[2025-11-14 00:04:10] WRITE request: file=spec_test.txt sentence=2 user=user1 from :0
+[2025-11-14 00:04:10] READ request: file=spec_test.txt user=user1 from :0
+[2025-11-14 00:07:53] CLIENT_REGISTER user=user1 from 127.0.0.1:51922
+[2025-11-14 00:07:53] CREATE request: file=test_cd.txt user=user1 from :0
+[2025-11-14 00:07:53] WRITE request: file=test_cd.txt sentence=0 user=user1 from :0
+[2025-11-14 00:07:53] READ request: file=test_cd.txt user=user1 from :0
+[2025-11-14 00:08:54] CLIENT_REGISTER user=user1 from 127.0.0.1:48576
+[2025-11-14 00:08:54] DELETE file=test_cd.txt user=user1
+[2025-11-14 00:08:54] CREATE request: file=test_cd2.txt user=user1 from :0
+[2025-11-14 00:08:54] WRITE request: file=test_cd2.txt sentence=0 user=user1 from :0
+[2025-11-14 00:09:11] CLIENT_REGISTER user=user1 from 127.0.0.1:32948
+[2025-11-14 00:09:11] DELETE file=test_cd2.txt user=user1
+[2025-11-14 00:09:11] CREATE request: file=test_cd3.txt user=user1 from :0
+[2025-11-14 00:09:11] WRITE request: file=test_cd3.txt sentence=0 user=user1 from :0
+[2025-11-14 00:09:11] READ request: file=test_cd3.txt user=user1 from :0
+[2025-11-14 00:09:21] CLIENT_REGISTER user=user1 from 127.0.0.1:46002
+[2025-11-14 00:09:21] READ request: file=test_cd3.txt user=user1 from :0
+[2025-11-14 00:10:21] CLIENT_REGISTER user=user1 from 127.0.0.1:41732
+[2025-11-14 00:11:53] CLIENT_REGISTER user=user1 from 127.0.0.1:55958
+[2025-11-17 17:45:46] SS_REGISTER from 127.0.0.1:9100
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39560
+[2025-11-17 17:46:52] CREATE request: file=test1.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39576
+[2025-11-17 17:46:52] WRITE request: file=test1.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39590
+[2025-11-17 17:46:52] READ request: file=test1.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39594
+[2025-11-17 17:46:52] WRITE request: file=test1.txt sentence=1 user=alice from :0
+[2025-11-17 17:46:52] READ request: file=test1.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39604
+[2025-11-17 17:46:52] WRITE request: file=test1.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] READ request: file=test1.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39614
+[2025-11-17 17:46:52] INFO file=test1.txt user=alice
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39628
+[2025-11-17 17:46:52] VIEW user=alice flags=0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39640
+[2025-11-17 17:46:52] VIEW user=alice flags=2
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39652
+[2025-11-17 17:46:52] CREATE request: file=shared.txt user=alice from :0
+[2025-11-17 17:46:52] WRITE request: file=shared.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39656
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39670
+[2025-11-17 17:46:52] CLIENT_REGISTER user=bob from 127.0.0.1:39674
+[2025-11-17 17:46:52] READ request: file=shared.txt user=bob from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=charlie from 127.0.0.1:39684
+[2025-11-17 17:46:52] WRITE request: file=shared.txt sentence=1 user=charlie from :0
+[2025-11-17 17:46:52] READ request: file=shared.txt user=charlie from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39692
+[2025-11-17 17:46:52] READ request: file=shared.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39704
+[2025-11-17 17:46:52] CLIENT_REGISTER user=bob from 127.0.0.1:39714
+[2025-11-17 17:46:52] READ request: file=shared.txt user=bob from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39722
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39738
+[2025-11-17 17:46:52] CREATE request: file=commands.txt user=alice from :0
+[2025-11-17 17:46:52] WRITE request: file=commands.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39740
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39742
+[2025-11-17 17:46:52] CREATE request: file=cdtest.txt user=alice from :0
+[2025-11-17 17:46:52] WRITE request: file=cdtest.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39750
+[2025-11-17 17:46:52] READ request: file=test1.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39766
+[2025-11-17 17:46:52] DELETE file=cdtest.txt user=alice
+[2025-11-17 17:46:52] VIEW user=alice flags=0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39768
+[2025-11-17 17:46:52] VIEW user=alice flags=1
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39784
+[2025-11-17 17:46:52] CREATE request: file=multiword.txt user=alice from :0
+[2025-11-17 17:46:52] WRITE request: file=multiword.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] READ request: file=multiword.txt user=alice from :0
+[2025-11-17 17:46:52] CLIENT_REGISTER user=alice from 127.0.0.1:39786
+[2025-11-17 17:46:52] CREATE request: file=delim.txt user=alice from :0
+[2025-11-17 17:46:52] WRITE request: file=delim.txt sentence=0 user=alice from :0
+[2025-11-17 17:46:52] READ request: file=delim.txt user=alice from :0
+[2025-11-17 17:47:41] CLIENT_REGISTER user=alice from 127.0.0.1:54204
+[2025-11-17 17:47:41] CREATE request: file=exec_test.txt user=alice from :0
+[2025-11-17 17:47:41] WRITE request: file=exec_test.txt sentence=0 user=alice from :0
+[2025-11-17 17:47:41] READ request: file=exec_test.txt user=alice from :0
+[2025-11-17 17:48:18] SS_REGISTER from 127.0.0.1:9100
+[2025-11-17 17:49:03] CLIENT_REGISTER user=testuser from 127.0.0.1:49980
+[2025-11-17 17:49:03] CREATE request: file=final.txt user=testuser from :0
+[2025-11-17 17:49:03] WRITE request: file=final.txt sentence=0 user=testuser from :0
+[2025-11-17 17:49:03] READ request: file=final.txt user=testuser from :0
+[2025-11-17 17:49:03] VIEW user=testuser flags=0
+[2025-11-17 17:49:03] INFO file=final.txt user=testuser
+[2025-11-17 17:49:12] CLIENT_REGISTER user=testuser from 127.0.0.1:55494
+[2025-11-17 17:49:12] CREATE request: file=verify.txt user=testuser from :0
+[2025-11-17 17:49:12] WRITE request: file=verify.txt sentence=0 user=testuser from :0
+[2025-11-17 17:49:12] READ request: file=verify.txt user=testuser from :0
+[2025-11-18 08:56:32] SS_REGISTER from 127.0.0.1:8080
+[2025-11-18 08:56:59] CLIENT_REGISTER user=IGYUFYTYTDYR from 127.0.0.1:34996
+[2025-11-18 08:57:24] CREATE request: file=r.txt user=IGYUFYTYTDYR from :0
+[2025-11-18 08:57:37] WRITE request: file=r.txt sentence=0 user=IGYUFYTYTDYR from :0
+[2025-11-18 08:57:57] READ request: file=r.txt user=IGYUFYTYTDYR from :0
+[2025-11-18 08:58:05] READ request: file=r.txt user=IGYUFYTYTDYR from :0
+[2025-11-18 08:58:14] INFO file=r.txt user=IGYUFYTYTDYR
+[2025-11-18 08:58:32] WRITE request: file=r.txt sentence=2 user=IGYUFYTYTDYR from :0
+[2025-11-18 08:59:37] WRITE request: file=r.txt sentence=1 user=IGYUFYTYTDYR from :0
+[2025-11-18 08:59:57] READ request: file=r.txt user=IGYUFYTYTDYR from :0
+[2025-11-18 09:00:06] READ request: file=r.txt user=IGYUFYTYTDYR from :0
+[2025-11-18 09:00:13] INFO file=r.txt user=IGYUFYTYTDYR
+[2025-11-18 09:00:51] CLIENT_REGISTER user=verer from 127.0.0.1:43400
+[2025-11-18 09:01:56] VIEW user=IGYUFYTYTDYR flags=0
+[2025-11-18 09:03:00] READ request: file=r.txt user=verer from :0
+[2025-11-18 09:03:07] WRITE request: file=r.txt sentence=0 user=verer from :0
+[2025-11-18 09:03:29] READ request: file=r.txt user=verer from :0
+[2025-11-18 09:04:46] READ request: file=r.txt user=verer from :0
+[2025-11-18 09:05:29] READ request: file=r.txt user=verer from :0
+[2025-11-18 09:05:34] INFO file=r.txt user=verer
+[2025-11-18 09:07:29] VIEW user=verer flags=3
+[2025-11-18 09:07:51] DELETE file=r.txt user=verer
+[2025-11-18 09:08:13] DELETE file=r.txt user=IGYUFYTYTDYR
+[2025-11-18 09:09:16] CREATE request: file=ergge.txt user=IGYUFYTYTDYR from :0
+[2025-11-18 09:09:37] DELETE file=ergge.txt user=IGYUFYTYTDYR
+[2025-11-18 09:11:50] CLIENT_REGISTER user=alice from 127.0.0.1:49006
+[2025-11-18 09:12:02] DELETE file=hardtest20.txt user=alice
+[2025-11-18 09:12:16] DELETE file=hardtest19.txt user=alice
+[2025-11-18 09:13:25] CREATE request: file=rgerg.txt user=alice from :0
+[2025-11-18 09:13:59] DELETE file=hardtest18.txt user=alice
+[2025-11-18 09:14:08] DELETE file=hardtest17.txt user=alice
+[2025-11-18 09:14:13] DELETE file=hardtest16.txt user=alice
+[2025-11-18 09:14:18] DELETE file=hardtest15.txt user=alice
+[2025-11-18 09:14:52] CLIENT_REGISTER user=alice from 127.0.0.1:37554
+[2025-11-18 09:14:59] CREATE request: file=rgerge.txt user=alice from :0
+[2025-11-18 09:15:23] DELETE file=hardtest14.txt user=alice
+[2025-11-18 09:15:28] DELETE file=hardtest13.txt user=alice
+[2025-11-18 09:15:41] DELETE file=hardtest13.txt user=alice
+[2025-11-18 09:15:49] DELETE file=hardtest12.txt user=alice
+[2025-11-18 09:16:00] DELETE file=hardtest11.txt user=alice
+[2025-11-18 09:16:05] DELETE file=hardtest10.txt user=alice
+[2025-11-18 09:16:12] DELETE file=hardtest9.txt user=alice
+[2025-11-18 13:47:38] SS_REGISTER from 10.42.0.137:8080
+[2025-11-18 13:48:08] SS_REGISTER from 10.42.0.137:8080
+[2025-11-18 13:48:41] SS_REGISTER from 10.42.0.137:8080
+[2025-11-18 13:50:59] CLIENT_REGISTER user=santy from 10.42.0.1:43582
+[2025-11-18 13:51:15] CREATE request: file=hi.txt user=santy from :0
+[2025-11-18 13:51:25] WRITE request: file=hi.txt sentence=0 user=santy from :0
+[2025-11-18 13:51:36] READ request: file=hi.txt user=santy from :0
+[2025-11-18 13:52:23] VIEW user=santy flags=0
+[2025-11-18 13:52:46] WRITE request: file=hi.txt sentence=1 user=santy from :0
+[2025-11-18 15:46:11] SS_REGISTER from 127.0.0.1:8080
+[2025-11-18 15:47:29] CLIENT_REGISTER user=alice from 127.0.0.1:50744
+[2025-11-18 15:47:45] CREATE request: file=dreg. user=alice from :0
+[2025-11-18 15:51:46] CLIENT_REGISTER user=alice from 127.0.0.1:34416
+[2025-11-18 15:52:00] CREATE request: file=wfwf.txt user=alice from :0
+[2025-11-18 15:52:10] CREATE request: file=feww.txt user=alice from :0
+[2025-11-18 15:59:25] CREATE request: file=hi.txt user=alice from :0
+[2025-11-18 15:59:35] CREATE request: file=10.txt user=alice from :0
+[2025-11-18 15:59:45] WRITE request: file=10.txt sentence=0 user=alice from :0
+[2025-11-18 15:59:59] READ request: file=10.txt user=alice from :0
+[2025-11-18 16:00:23] READ request: file=10.txt user=alice from :0
+[2025-11-18 16:15:31] SS_REGISTER from 127.0.0.1:8080
+[2025-11-18 16:16:09] CLIENT_REGISTER user=alice from 127.0.0.1:48502
+[2025-11-18 16:16:15] CREATE request: file=11.txt user=alice from :0
+[2025-11-18 16:16:26] WRITE request: file=11.txt sentence=0 user=alice from :0
+[2025-11-18 16:16:54] READ request: file=11.txt user=alice from :0
+[2025-11-18 16:18:21] CREATE request: file=12.txt user=alice from :0
+[2025-11-18 16:18:46] WRITE request: file=12.txt sentence=0 user=alice from :0
+[2025-11-18 16:18:58] READ request: file=12.txt user=alice from :0
+[2025-11-18 16:19:10] READ request: file=12.txt user=alice from :0

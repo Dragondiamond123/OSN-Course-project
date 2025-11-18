@@ -191,8 +191,8 @@ int register_with_name_server() {
 
 // Handle CREATE file request
 void handle_create_request(int fd, Message* msg) {
-    LOG_INFO("CREATE request: file=%s", msg->filename);
-    log_to_file("CREATE file=%s owner=%s", msg->filename, msg->username);
+    LOG_INFO("CREATE request from NM: file=%s, owner=%s", msg->filename, msg->username);
+    log_to_file("CREATE request: file=%s owner=%s", msg->filename, msg->username);
     
     Message response;
     init_message(&response);
@@ -203,14 +203,17 @@ void handle_create_request(int fd, Message* msg) {
     
     if (result == SUCCESS) {
         snprintf(response.data, MAX_CONTENT_LEN, "File created successfully");
-        LOG_INFO("File created: %s", msg->filename);
+        LOG_INFO("File created successfully: %s by %s", msg->filename, msg->username);
+        log_to_file("CREATE success: file=%s owner=%s", msg->filename, msg->username);
     } else {
         snprintf(response.data, MAX_CONTENT_LEN, "Failed to create file: %s", 
                 get_error_string(result));
-        LOG_ERROR("File creation failed: %s", msg->filename);
+        LOG_ERROR("File creation failed: %s (error: %s)", msg->filename, get_error_string(result));
     }
     
     send_message(fd, &response);
+    LOG_INFO("Sent ACK to NM for CREATE %s (status: %s)", msg->filename, 
+             result == SUCCESS ? "SUCCESS" : "FAILED");
 }
 
 // Handle DELETE file request
@@ -238,8 +241,8 @@ void handle_delete_request(int fd, Message* msg) {
 
 // Handle READ file request
 void handle_read_request(int client_fd, Message* msg) {
-    LOG_INFO("READ request: file=%s from client", msg->filename);
-    log_to_file("READ file=%s user=%s", msg->filename, msg->username);
+    LOG_INFO("READ request from %s for file=%s", msg->username, msg->filename);
+    log_to_file("READ request: file=%s user=%s", msg->filename, msg->username);
     
     Message response;
     init_message(&response);
@@ -250,21 +253,23 @@ void handle_read_request(int client_fd, Message* msg) {
         response.error_code = SUCCESS;
         strncpy(response.data, content, MAX_CONTENT_LEN - 1);
         response.data_len = strlen(content);
+        int content_len = strlen(content);
         free(content);
-        LOG_INFO("File read: %s", msg->filename);
+        LOG_INFO("File read successfully: %s by %s (%d bytes)", msg->filename, msg->username, content_len);
     } else {
         response.error_code = ERR_FILE_NOT_FOUND;
         snprintf(response.data, MAX_CONTENT_LEN, "File not found");
-        LOG_ERROR("File not found: %s", msg->filename);
+        LOG_ERROR("File not found: %s (requested by %s)", msg->filename, msg->username);
     }
     
     send_message(client_fd, &response);
+    LOG_INFO("Sent response to %s for READ %s", msg->username, msg->filename);
 }
 
 // Handle STREAM file request
 void handle_stream_request(int client_fd, Message* msg) {
-    LOG_INFO("STREAM request: file=%s", msg->filename);
-    log_to_file("STREAM file=%s user=%s", msg->filename, msg->username);
+    LOG_INFO("STREAM request from %s for file=%s", msg->username, msg->filename);
+    log_to_file("STREAM request: file=%s user=%s", msg->filename, msg->username);
     
     char* content = file_read(ss.file_manager, msg->filename);
     if (!content) {
@@ -303,13 +308,14 @@ void handle_stream_request(int client_fd, Message* msg) {
     
     free_words(words, word_count);
     free(content);
-    LOG_INFO("File streamed: %s", msg->filename);
+    LOG_INFO("File streamed successfully: %s to %s (%d words)", msg->filename, msg->username, word_count);
 }
 
 // Handle WRITE file request
 void handle_write_request(int client_fd, Message* msg) {
-    LOG_INFO("WRITE request: file=%s, sentence=%d", msg->filename, msg->sentence_num);
-    log_to_file("WRITE file=%s sentence=%d user=%s", 
+    LOG_INFO("WRITE request from %s for file=%s, sentence=%d", 
+             msg->username, msg->filename, msg->sentence_num);
+    log_to_file("WRITE request: file=%s sentence=%d user=%s", 
                 msg->filename, msg->sentence_num, msg->username);
 
     // Lock sentence
@@ -325,8 +331,12 @@ void handle_write_request(int client_fd, Message* msg) {
         snprintf(response.data, MAX_CONTENT_LEN, "Failed to lock sentence: %s",
                 get_error_string(result));
         send_message(client_fd, &response);
+        LOG_ERROR("Failed to lock sentence %d in %s for %s: %s", 
+                  msg->sentence_num, msg->filename, msg->username, get_error_string(result));
         return;
     }
+    
+    LOG_INFO("Sentence %d locked in %s for %s", msg->sentence_num, msg->filename, msg->username);
 
     // Load current content as session buffer and snapshot original
     char* session = file_read(ss.file_manager, msg->filename);
@@ -365,21 +375,20 @@ void handle_write_request(int client_fd, Message* msg) {
             scount = 1;
         }
         
-        // Special case: writing to new sentence beyond current count
+        // Check if sentence index is valid BEFORE allowing appending
+        // active_sentence can be 0..scount-1 (existing) or scount (append new sentence)
+        if (active_sentence < 0 || active_sentence > scount) {
+            init_message(&response); response.type = MSG_ERROR; response.error_code = ERR_INVALID_INDEX;
+            snprintf(response.data, MAX_CONTENT_LEN, "ERROR: Sentence index out of range.");
+            send_message(client_fd, &response);
+            if (sentences) free_sentences(sentences, scount);
+            continue;
+        }        // Special case: writing to new sentence (appending)
         if (active_sentence == scount) {
             // Expand sentences array to include new empty sentence
             sentences = (char**)realloc(sentences, (scount + 1) * sizeof(char*));
             sentences[scount] = strdup("");
             scount++;
-        }
-        
-        if (active_sentence < 0 || active_sentence >= scount) {
-            init_message(&response); response.type = MSG_ERROR; response.error_code = ERR_INVALID_INDEX;
-            snprintf(response.data, MAX_CONTENT_LEN, "Invalid sentence index: %d (file has %d sentences)", 
-                    active_sentence, scount);
-            send_message(client_fd, &response);
-            free_sentences(sentences, scount);
-            continue;
         }
 
         // Apply update to selected sentence
@@ -394,17 +403,27 @@ void handle_write_request(int client_fd, Message* msg) {
             continue;
         }
 
-        // Rebuild session content with spaces between sentences
-        size_t newcap = strlen(session) + strlen(update_msg.data) + 128;
-        char* rebuilt = (char*)malloc(newcap);
-        rebuilt[0] = '\0';
+        // Rebuild session content
+        // After inserting content with delimiters, re-parse to get all sentences
+        // But we need to preserve which sentence index we're working on
+        free(session);
+        
+        // First, build the updated content
+        size_t newcap = 0;
         for (int i = 0; i < scount; i++) {
             const char* part = (i == active_sentence) ? updated : sentences[i];
-            strncat(rebuilt, part, newcap - strlen(rebuilt) - 1);
-            if (i < scount - 1) strncat(rebuilt, " ", newcap - strlen(rebuilt) - 1);
+            newcap += strlen(part) + 2;  // +2 for space
         }
-
-        free(session);
+        
+        char* rebuilt = (char*)malloc(newcap);
+        rebuilt[0] = '\0';
+        
+        for (int i = 0; i < scount; i++) {
+            const char* part = (i == active_sentence) ? updated : sentences[i];
+            strcat(rebuilt, part);
+            if (i < scount - 1) strcat(rebuilt, " ");
+        }
+        
         session = rebuilt;
         free(updated);
         free_sentences(sentences, scount);
@@ -434,7 +453,11 @@ void handle_write_request(int client_fd, Message* msg) {
              result == SUCCESS ? "" : get_error_string(result));
     send_message(client_fd, &response);
 
-    LOG_INFO("Write completed: %s", msg->filename);
+    if (result == SUCCESS) {
+        LOG_INFO("Write completed successfully: %s by %s", msg->filename, msg->username);
+    } else {
+        LOG_ERROR("Write failed: %s by %s (error: %s)", msg->filename, msg->username, get_error_string(result));
+    }
     
     // Update metadata in Name Server if write was successful
     if (result == SUCCESS) {
@@ -452,7 +475,7 @@ void handle_write_request(int client_fd, Message* msg) {
             
             // Send update to Name Server (non-blocking, fire and forget)
             send_message(ss.nm_fd, &update_msg);
-            LOG_DEBUG("Sent metadata update to NS: file=%s, size=%d, words=%d, chars=%d",
+            LOG_INFO("Sent metadata update to NM for file=%s (size=%d, words=%d, chars=%d)",
                      msg->filename, update_msg.data_len, update_msg.word_index, update_msg.sentence_num);
             free(content);
         }
@@ -461,8 +484,8 @@ void handle_write_request(int client_fd, Message* msg) {
 
 // Handle UNDO file request
 void handle_undo_request(int fd, Message* msg) {
-    LOG_INFO("UNDO request: file=%s", msg->filename);
-    log_to_file("UNDO file=%s user=%s", msg->filename, msg->username);
+    LOG_INFO("UNDO request from %s for file=%s", msg->username, msg->filename);
+    log_to_file("UNDO request: file=%s user=%s", msg->filename, msg->username);
     
     Message response;
     init_message(&response);
@@ -473,7 +496,7 @@ void handle_undo_request(int fd, Message* msg) {
     
     if (result == SUCCESS) {
         snprintf(response.data, MAX_CONTENT_LEN, "Undo successful");
-        LOG_INFO("Undo performed: %s", msg->filename);
+        LOG_INFO("Undo performed successfully on %s by %s", msg->filename, msg->username);
         
         // Send metadata update to NS after successful undo
         char* content = file_read(ss.file_manager, msg->filename);
@@ -594,6 +617,8 @@ void signal_handler(int signum) {
     if (signum == SIGINT || signum == SIGTERM) {
         LOG_INFO("Shutting down Storage Server...");
         ss.running = 0;
+        // Force exit after brief cleanup
+        exit(0);
     }
 }
 
@@ -655,7 +680,10 @@ int main(int argc, char* argv[]) {
             continue;
         }
         
-        LOG_INFO("Client connected for file operation");
+        char client_ip[INET_ADDRSTRLEN];
+        inet_ntop(AF_INET, &client_addr.sin_addr, client_ip, INET_ADDRSTRLEN);
+        int client_port = ntohs(client_addr.sin_port);
+        LOG_INFO("Client connected from %s:%d for file operation", client_ip, client_port);
         
         pthread_t thread;
         pthread_create(&thread, NULL, handle_client_connection, client_fd);

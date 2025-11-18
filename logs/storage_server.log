@@ -1,86 +1,249 @@
-[2025-11-05 14:31:48] [INFO] src/file_manager.c:18 - File manager initialized with storage path: ./storage
-[2025-11-05 14:31:48] [INFO] src/storage_server.c:52 - Storage Server initialized
-[2025-11-05 14:31:48] [DEBUG] src/protocol.c:44 - Sent message type 101, size 65904 bytes
-[2025-11-05 14:31:48] [DEBUG] src/protocol.c:73 - Received message type 202, size 65904 bytes
-[2025-11-05 14:31:48] [INFO] src/storage_server.c:182 - Registered with Name Server, assigned ID: 2
-[2025-11-05 14:31:48] [ERROR] src/storage_server.c:93 - Bind failed: Address already in use
-[2025-[2025-11-05 14:32:00] [DEBUG] src/protocol.c:73 - Received message type 103, size 65904 bytes
-[2025-11-05 14:32:00] [INFO] src/storage_server.c:218 - DELETE request: file=myfile.txt
-[2025-11-05 14:32:00] [DEBUG] src/protocol.c:44 - Sent message type 202, size 65904 bytes
-[2025-11-05 14:41:45] [INFO] src/storage_server.c:577 - Shutting down Storage Server...
-[2025-11-05 14:44:14] Registered with NM, ID=1
-[2025-11-05 14:44:27] CREATE file=newfile.txt owner=alice
-[2025-11-05 14:44:36] WRITE file=newfile.txt sentence=0 user=alice
-[2025-11-05 14:45:09] CREATE file=test1.txt owner=alice
-[2025-11-05 14:45:09] CREATE file=test2.txt owner=alice
-[2025-11-05 14:45:09] DELETE file=test1.txt user=alice
-[2025-11-05 14:45:26] STREAM file=demo.txt user=
-[2025-11-05 14:45:49] CREATE file=final_test.txt owner=alice
-[2025-11-05 14:45:49] DELETE file=test2.txt user=alice
-[2025-11-05 14:47:00] CREATE file=1.txt owner=alice
-[2025-11-05 14:47:23] WRITE file=1.txt sentence=0 user=alice
-[2025-11-05 14:47:41] READ file=1.txt user=
-[2025-11-05 14:48:13] WRITE file=1.txt sentence=0 user=alice
-[2025-11-05 14:48:32] UNDO file=1.txt user=alice
-[2025-11-05 14:48:38] READ file=1.txt user=
-[2025-11-05 14:50:03] CREATE file=2.txt owner=alice
-[2025-11-05 14:50:09] WRITE file=2.txt sentence=0 user=alice
-[2025-11-05 14:50:38] WRITE file=2.txt sentence=1 user=alice
-[2025-11-05 14:50:54] WRITE file=2.txt sentence=2 user=alice
-[2025-11-05 14:51:09] READ file=2.txt user=alice
-[2025-11-05 14:54:03] Registered with NM, ID=2
-[2025-11-05 14:55:31] DELETE file=1.txt user=alice
-[2025-11-05 15:00:47] Registered with NM, ID=3
-[2025-11-05 15:01:10] CREATE file=test_undo.txt owner=alice
-[2025-11-05 15:01:10] WRITE file=test_undo.txt sentence=0 user=alice
-[2025-11-05 15:01:18] CREATE file=test99.txt owner=alice
-[2025-11-05 15:02:27] CREATE file=4.txt owner=alice
-[2025-11-05 15:02:51] WRITE file=4.txt sentence=0 user=alice
-[2025-11-05 15:03:43] WRITE file=4.txt sentence=0 user=alice
-[2025-11-05 15:04:11] UNDO file=4.txt user=alice
-[2025-11-05 15:05:31] CREATE file=commands.txt owner=alice
-[2025-11-05 15:05:42] WRITE file=commands.txt sentence=0 user=alice
-[2025-11-05 15:06:01] WRITE file=commands.txt sentence=1 user=alice
-[2025-11-05 15:06:34] WRITE file=commands.txt sentence=2 user=alice
-[2025-11-05 15:07:05] READ file=commands.txt user=alice
-[2025-11-05 15:12:14] CREATE file=5.txt owner=alice
-[2025-11-05 15:12:28] WRITE file=5.txt sentence=0 user=alice
-[2025-11-05 15:13:13] WRITE file=5.txt sentence=1 user=alice
-[2025-11-05 15:13:34] WRITE file=5.txt sentence=2 user=alice
-[2025-11-05 15:13:57] READ file=5.txt user=
-[2025-11-05 15:14:10] READ file=5.txt user=alice
-[2025-11-05 15:38:41] READ file=5.txt user=alice
-[2025-11-05 15:40:38] READ file=5.txt user=alice
-[2025-11-05 15:40:57] STREAM file=5.txt user=
-[2025-11-05 15:41:43] CREATE file=final.txt owner=alice
-[2025-11-05 15:41:44] WRITE file=final.txt sentence=0 user=alice
-[2025-11-05 15:41:46] READ file=final.txt user=
-[2025-11-05 15:41:46] READ file=final.txt user=alice
-[2025-11-05 15:41:48] STREAM file=final.txt user=
-[2025-11-05 15:41:50] WRITE file=final.txt sentence=0 user=alice
-[2025-11-05 15:41:52] UNDO file=final.txt user=alice
-[2025-11-05 15:41:53] DELETE file=final.txt user=alice
-[2025-11-05 15:42:00] CREATE file=final.txt owner=alice
-[2025-11-05 15:42:01] WRITE file=final.txt sentence=0 user=alice
-[2025-11-05 15:42:03] READ file=final.txt user=
-[2025-11-05 15:42:03] READ file=final.txt user=alice
-[2025-11-05 15:42:05] STREAM file=final.txt user=
-[2025-11-05 15:42:07] WRITE file=final.txt sentence=0 user=alice
-[2025-11-05 15:42:09] UNDO file=final.txt user=alice
-[2025-11-05 15:42:10] DELETE file=final.txt user=alice
-[2025-11-05 15:45:50] DELETE file=4.txt user=alice
-[2025-11-05 15:45:56] DELETE file=5.txt user=alice
-[2025-11-05 15:46:07] DELETE file=commands.txt user=alice
-[2025-11-05 15:46:14] CREATE file=1.txt owner=alice
-[2025-11-05 15:46:37] WRITE file=1.txt sentence=0 user=alice
-[2025-11-05 15:47:00] READ file=1.txt user=
-[2025-11-05 15:47:27] CREATE file=2.txt owner=alice
-[2025-11-05 15:47:33] WRITE file=2.txt sentence=0 user=alice
-[2025-11-05 15:48:06] WRITE file=2.txt sentence=1 user=alice
-[2025-11-05 15:48:24] WRITE file=2.txt sentence=2 user=alice
-[2025-11-05 15:48:38] READ file=2.txt user=
-[2025-11-05 15:48:45] READ file=2.txt user=alice
-[2025-11-05 15:49:49] DELETE file=2.txt user=alice
-[2025-11-05 15:50:00] DELETE file=test99.txt user=alice
-[2025-11-05 15:50:11] DELETE file=test_undo.txt user=alice
-[2025-11-05 15:50:26] STREAM file=1.txt user=
+[2025-11-10 22:40:11] [INFO] src/file_manager.c:18 - File manager initialized with storage path: storage
+[2025-11-10 22:40:11] [INFO] src/storage_server.c:52 - Storage Server initialized
+[2025-11-10 22:40:11] [INFO] src/storage_server.c:182 - Registered with Name Server, assigned ID: 1
+[2025-11-10 22:40:11] [INFO] src/storage_server.c:104 - Client server socket created on port 8081
+[2025-11-11 13:23:36] [INFO] src/storage_server.c:609 - Shutting down Storage Server...
+[2025-11-13 23:11:08] Registered with NM, ID=1
+[2025-11-13 23:11:51] CREATE request: file=HI.TXT owner=santy
+[2025-11-13 23:11:51] CREATE success: file=HI.TXT owner=santy
+[2025-11-13 23:12:01] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:12:52] READ request: file=HI.TXT user=
+[2025-11-13 23:13:06] UNDO request: file=HI.TXT user=santy
+[2025-11-13 23:13:10] READ request: file=HI.TXT user=
+[2025-11-13 23:13:22] WRITE request: file=HI.TXT sentence=2 user=santy
+[2025-11-13 23:16:58] CREATE request: file=mok.txt owner=santy
+[2025-11-13 23:16:58] CREATE success: file=mok.txt owner=santy
+[2025-11-13 23:19:18] READ request: file=mok.txt user=
+[2025-11-13 23:19:51] WRITE request: file=mok.txt sentence=0 user=tilak
+[2025-11-13 23:20:04] WRITE request: file=mok.txt sentence=1 user=tilak
+[2025-11-13 23:20:20] WRITE request: file=mok.txt sentence=0 user=tilak
+[2025-11-13 23:20:32] WRITE request: file=mok.txt sentence=0 user=santy
+[2025-11-13 23:20:38] WRITE request: file=mok.txt sentence=1 user=santy
+[2025-11-13 23:21:15] STREAM request: file=mok.txt user=
+[2025-11-13 23:21:28] CREATE request: file=san.txt owner=tilak
+[2025-11-13 23:21:28] CREATE success: file=san.txt owner=tilak
+[2025-11-13 23:21:39] WRITE request: file=san.txt sentence=0 user=tilak
+[2025-11-13 23:22:14] WRITE request: file=san.txt sentence=1 user=santy
+[2025-11-13 23:22:32] WRITE request: file=san.txt sentence=3 user=tilak
+[2025-11-13 23:23:09] WRITE request: file=san.txt sentence=2 user=tilak
+[2025-11-13 23:23:41] WRITE request: file=san.txt sentence=3 user=santy
+[2025-11-13 23:23:56] STREAM request: file=san.txt user=
+[2025-11-13 23:24:11] READ request: file=san.txt user=
+[2025-11-13 23:24:21] UNDO request: file=san.txt user=tilak
+[2025-11-13 23:24:25] READ request: file=san.txt user=
+[2025-11-13 23:24:34] UNDO request: file=san.txt user=santy
+[2025-11-13 23:24:43] UNDO request: file=san.txt user=tilak
+[2025-11-13 23:27:07] DELETE file=HI.TXT user=santy
+[2025-11-13 23:27:31] CREATE request: file=HI.TXT owner=santy
+[2025-11-13 23:27:31] CREATE success: file=HI.TXT owner=santy
+[2025-11-13 23:27:37] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:27:50] READ request: file=HI.TXT user=santy
+[2025-11-13 23:27:59] UNDO request: file=HI.TXT user=santy
+[2025-11-13 23:28:04] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:28:35] READ request: file=HI.TXT user=santy
+[2025-11-13 23:28:55] UNDO request: file=HI.TXT user=santy
+[2025-11-13 23:29:00] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:29:14] UNDO request: file=HI.TXT user=santy
+[2025-11-13 23:29:25] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:29:40] READ request: file=HI.TXT user=santy
+[2025-11-13 23:30:04] UNDO request: file=HI.TXT user=santy
+[2025-11-13 23:30:15] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:30:57] READ request: file=HI.TXT user=santy
+[2025-11-13 23:31:20] UNDO request: file=HI.TXT user=santy
+[2025-11-13 23:31:23] READ request: file=HI.TXT user=
+[2025-11-13 23:31:28] WRITE request: file=HI.TXT sentence=0 user=santy
+[2025-11-13 23:31:51] READ request: file=HI.TXT user=santy
+[2025-11-13 23:35:02] CREATE request: file=h.txt owner=santy
+[2025-11-13 23:35:02] CREATE success: file=h.txt owner=santy
+[2025-11-13 23:45:21] Registered with NM, ID=1
+[2025-11-13 23:45:32] Registered with NM, ID=2
+[2025-11-13 23:47:47] CREATE request: file=test.txt owner=testuser
+[2025-11-13 23:47:47] CREATE success: file=test.txt owner=testuser
+[2025-11-13 23:48:34] Registered with NM, ID=3
+[2025-11-13 23:52:42] Registered with NM, ID=1
+[2025-11-13 23:53:16] Registered with NM, ID=1
+[2025-11-13 23:53:34] Registered with NM, ID=1
+[2025-11-13 23:58:35] Registered with NM, ID=1
+[2025-11-13 23:59:09] Registered with NM, ID=1
+[2025-11-13 23:59:45] CREATE request: file=test_write_new.txt owner=testuser
+[2025-11-13 23:59:45] CREATE success: file=test_write_new.txt owner=testuser
+[2025-11-13 23:59:45] WRITE request: file=test_write_new.txt sentence=0 user=testuser
+[2025-11-13 23:59:45] READ request: file=test_write_new.txt user=
+[2025-11-14 00:01:00] CREATE request: file=write_test_final.txt owner=testuser
+[2025-11-14 00:01:00] CREATE success: file=write_test_final.txt owner=testuser
+[2025-11-14 00:01:00] WRITE request: file=write_test_final.txt sentence=0 user=testuser
+[2025-11-14 00:01:00] READ request: file=write_test_final.txt user=
+[2025-11-14 00:01:10] CREATE request: file=write_final2.txt owner=testuser
+[2025-11-14 00:01:10] CREATE success: file=write_final2.txt owner=testuser
+[2025-11-14 00:01:10] WRITE request: file=write_final2.txt sentence=0 user=testuser
+[2025-11-14 00:01:10] READ request: file=write_final2.txt user=
+[2025-11-14 00:01:20] WRITE request: file=write_final2.txt sentence=1 user=testuser
+[2025-11-14 00:01:20] READ request: file=write_final2.txt user=
+[2025-11-14 00:01:28] WRITE request: file=write_final2.txt sentence=2 user=testuser
+[2025-11-14 00:01:38] READ request: file=write_final2.txt user=
+[2025-11-14 00:01:38] WRITE request: file=write_final2.txt sentence=4 user=testuser
+[2025-11-14 00:02:36] Registered with NM, ID=1
+[2025-11-14 00:03:03] CREATE request: file=spec_test.txt owner=user1
+[2025-11-14 00:03:03] CREATE success: file=spec_test.txt owner=user1
+[2025-11-14 00:03:03] WRITE request: file=spec_test.txt sentence=0 user=user1
+[2025-11-14 00:03:03] READ request: file=spec_test.txt user=
+[2025-11-14 00:03:11] WRITE request: file=spec_test.txt sentence=1 user=user1
+[2025-11-14 00:03:11] READ request: file=spec_test.txt user=
+[2025-11-14 00:03:20] WRITE request: file=spec_test.txt sentence=1 user=user1
+[2025-11-14 00:03:20] READ request: file=spec_test.txt user=
+[2025-11-14 00:03:32] WRITE request: file=spec_test.txt sentence=0 user=user1
+[2025-11-14 00:03:32] READ request: file=spec_test.txt user=
+[2025-11-14 00:03:40] WRITE request: file=spec_test.txt sentence=0 user=user1
+[2025-11-14 00:03:40] READ request: file=spec_test.txt user=
+[2025-11-14 00:03:50] WRITE request: file=spec_test.txt sentence=3 user=user1
+[2025-11-14 00:04:10] WRITE request: file=spec_test.txt sentence=2 user=user1
+[2025-11-14 00:04:10] READ request: file=spec_test.txt user=
+[2025-11-14 00:07:53] CREATE request: file=test_cd.txt owner=user1
+[2025-11-14 00:07:53] CREATE success: file=test_cd.txt owner=user1
+[2025-11-14 00:07:53] WRITE request: file=test_cd.txt sentence=0 user=user1
+[2025-11-14 00:07:53] READ request: file=test_cd.txt user=
+[2025-11-14 00:07:53] READ request: file=test_cd.txt user=user1
+[2025-11-14 00:08:54] DELETE file=test_cd.txt user=user1
+[2025-11-14 00:08:54] CREATE request: file=test_cd2.txt owner=user1
+[2025-11-14 00:08:54] CREATE success: file=test_cd2.txt owner=user1
+[2025-11-14 00:08:54] WRITE request: file=test_cd2.txt sentence=0 user=user1
+[2025-11-14 00:08:54] READ request: file=test_cd2.txt user=user1
+[2025-11-14 00:09:11] DELETE file=test_cd2.txt user=user1
+[2025-11-14 00:09:11] CREATE request: file=test_cd3.txt owner=user1
+[2025-11-14 00:09:11] CREATE success: file=test_cd3.txt owner=user1
+[2025-11-14 00:09:11] WRITE request: file=test_cd3.txt sentence=0 user=user1
+[2025-11-14 00:09:11] READ request: file=test_cd3.txt user=
+[2025-11-14 00:09:21] READ request: file=test_cd3.txt user=
+[2025-11-14 00:10:21] READ request: file=test_cd3.txt user=user1
+[2025-11-14 00:11:53] READ request: file=test_cd3.txt user=user1
+[2025-11-17 17:45:46] Registered with NM, ID=1
+[2025-11-17 17:46:52] CREATE request: file=test1.txt owner=alice
+[2025-11-17 17:46:52] CREATE success: file=test1.txt owner=alice
+[2025-11-17 17:46:52] WRITE request: file=test1.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=test1.txt user=
+[2025-11-17 17:46:52] WRITE request: file=test1.txt sentence=1 user=alice
+[2025-11-17 17:46:52] READ request: file=test1.txt user=
+[2025-11-17 17:46:52] WRITE request: file=test1.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=test1.txt user=
+[2025-11-17 17:46:52] CREATE request: file=shared.txt owner=alice
+[2025-11-17 17:46:52] CREATE success: file=shared.txt owner=alice
+[2025-11-17 17:46:52] WRITE request: file=shared.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=shared.txt user=
+[2025-11-17 17:46:52] WRITE request: file=shared.txt sentence=1 user=charlie
+[2025-11-17 17:46:52] READ request: file=shared.txt user=
+[2025-11-17 17:46:52] UNDO request: file=shared.txt user=alice
+[2025-11-17 17:46:52] READ request: file=shared.txt user=
+[2025-11-17 17:46:52] CREATE request: file=commands.txt owner=alice
+[2025-11-17 17:46:52] CREATE success: file=commands.txt owner=alice
+[2025-11-17 17:46:52] WRITE request: file=commands.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=commands.txt user=alice
+[2025-11-17 17:46:52] CREATE request: file=cdtest.txt owner=alice
+[2025-11-17 17:46:52] CREATE success: file=cdtest.txt owner=alice
+[2025-11-17 17:46:52] WRITE request: file=cdtest.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=cdtest.txt user=alice
+[2025-11-17 17:46:52] STREAM request: file=test1.txt user=
+[2025-11-17 17:46:52] DELETE file=cdtest.txt user=alice
+[2025-11-17 17:46:52] CREATE request: file=multiword.txt owner=alice
+[2025-11-17 17:46:52] CREATE success: file=multiword.txt owner=alice
+[2025-11-17 17:46:52] WRITE request: file=multiword.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=multiword.txt user=
+[2025-11-17 17:46:52] CREATE request: file=delim.txt owner=alice
+[2025-11-17 17:46:52] CREATE success: file=delim.txt owner=alice
+[2025-11-17 17:46:52] WRITE request: file=delim.txt sentence=0 user=alice
+[2025-11-17 17:46:52] READ request: file=delim.txt user=
+[2025-11-17 17:48:18] Registered with NM, ID=2
+[2025-11-17 17:49:03] CREATE request: file=final.txt owner=testuser
+[2025-11-17 17:49:03] CREATE success: file=final.txt owner=testuser
+[2025-11-17 17:49:03] WRITE request: file=final.txt sentence=0 user=testuser
+[2025-11-17 17:49:03] READ request: file=final.txt user=
+[2025-11-17 17:49:12] CREATE request: file=verify.txt owner=testuser
+[2025-11-17 17:49:12] CREATE success: file=verify.txt owner=testuser
+[2025-11-17 17:49:12] WRITE request: file=verify.txt sentence=0 user=testuser
+[2025-11-17 17:49:12] READ request: file=verify.txt user=
+[2025-11-17 22:21:57] Registered with NM, ID=1
+[2025-11-17 22:24:44] CREATE request: file=hi.txt owner=uevc
+[2025-11-17 22:24:44] CREATE success: file=hi.txt owner=uevc
+[2025-11-17 22:24:51] WRITE request: file=hi.txt sentence=0 user=uevc
+[2025-11-17 22:25:40] WRITE request: file=hi.txt sentence=0 user=uevc
+[2025-11-17 22:26:02] READ request: file=hi.txt user=
+[2025-11-17 22:26:50] WRITE request: file=hi.txt sentence=1 user=uevc
+[2025-11-17 22:27:06] READ request: file=hi.txt user=
+[2025-11-17 22:27:31] STREAM request: file=hi.txt user=
+[2025-11-17 22:27:52] Registered with NM, ID=2
+[2025-11-17 22:28:01] READ request: file=hi.txt user=
+[2025-11-17 22:28:11] STREAM request: file=hi.txt user=
+[2025-11-17 22:28:34] CREATE request: file=test.txt owner=uevc
+[2025-11-17 22:28:34] CREATE success: file=test.txt owner=uevc
+[2025-11-17 22:28:44] WRITE request: file=test.txt sentence=0 user=uevc
+[2025-11-17 22:29:05] READ request: file=test.txt user=uevc
+[2025-11-17 22:29:17] UNDO request: file=test.txt user=uevc
+[2025-11-17 22:29:26] WRITE request: file=test.txt sentence=0 user=uevc
+[2025-11-17 22:29:40] READ request: file=test.txt user=uevc
+[2025-11-17 22:30:27] UNDO request: file=test.txt user=uevc
+[2025-11-17 22:30:34] WRITE request: file=test.txt sentence=0 user=uevc
+[2025-11-17 22:31:10] READ request: file=test.txt user=uevc
+[2025-11-17 22:33:02] Registered with NM, ID=3
+[2025-11-18 08:56:32] Registered with NM, ID=1
+[2025-11-18 08:57:24] CREATE request: file=r.txt owner=IGYUFYTYTDYR
+[2025-11-18 08:57:24] CREATE success: file=r.txt owner=IGYUFYTYTDYR
+[2025-11-18 08:57:37] WRITE request: file=r.txt sentence=0 user=IGYUFYTYTDYR
+[2025-11-18 08:57:57] READ request: file=r.txt user=
+[2025-11-18 08:58:05] STREAM request: file=r.txt user=
+[2025-11-18 08:58:32] WRITE request: file=r.txt sentence=2 user=IGYUFYTYTDYR
+[2025-11-18 08:59:37] WRITE request: file=r.txt sentence=1 user=IGYUFYTYTDYR
+[2025-11-18 08:59:57] READ request: file=r.txt user=
+[2025-11-18 09:00:06] STREAM request: file=r.txt user=
+[2025-11-18 09:03:00] READ request: file=r.txt user=
+[2025-11-18 09:03:07] WRITE request: file=r.txt sentence=0 user=verer
+[2025-11-18 09:03:29] READ request: file=r.txt user=
+[2025-11-18 09:04:46] READ request: file=r.txt user=
+[2025-11-18 09:05:29] STREAM request: file=r.txt user=
+[2025-11-18 09:08:13] DELETE file=r.txt user=IGYUFYTYTDYR
+[2025-11-18 09:09:16] CREATE request: file=ergge.txt owner=IGYUFYTYTDYR
+[2025-11-18 09:09:16] CREATE success: file=ergge.txt owner=IGYUFYTYTDYR
+[2025-11-18 09:09:37] DELETE file=ergge.txt user=IGYUFYTYTDYR
+[2025-11-18 09:12:02] DELETE file=hardtest20.txt user=alice
+[2025-11-18 09:12:16] DELETE file=hardtest19.txt user=alice
+[2025-11-18 09:13:25] CREATE request: file=rgerg.txt owner=alice
+[2025-11-18 09:13:25] CREATE success: file=rgerg.txt owner=alice
+[2025-11-18 09:13:59] DELETE file=hardtest18.txt user=alice
+[2025-11-18 09:14:08] DELETE file=hardtest17.txt user=alice
+[2025-11-18 09:14:13] DELETE file=hardtest16.txt user=alice
+[2025-11-18 09:14:18] DELETE file=hardtest15.txt user=alice
+[2025-11-18 09:14:59] CREATE request: file=rgerge.txt owner=alice
+[2025-11-18 09:14:59] CREATE success: file=rgerge.txt owner=alice
+[2025-11-18 09:15:23] DELETE file=hardtest14.txt user=alice
+[2025-11-18 09:15:28] DELETE file=hardtest13.txt user=alice
+[2025-11-18 09:15:49] DELETE file=hardtest12.txt user=alice
+[2025-11-18 09:16:00] DELETE file=hardtest11.txt user=alice
+[2025-11-18 09:16:05] DELETE file=hardtest10.txt user=alice
+[2025-11-18 13:47:38] Registered with NM, ID=1
+[2025-11-18 13:48:08] Registered with NM, ID=2
+[2025-11-18 13:48:41] Registered with NM, ID=1
+[2025-11-18 13:51:15] CREATE request: file=hi.txt owner=santy
+[2025-11-18 13:51:15] CREATE success: file=hi.txt owner=santy
+[2025-11-18 13:51:25] WRITE request: file=hi.txt sentence=0 user=santy
+[2025-11-18 13:51:36] READ request: file=hi.txt user=
+[2025-11-18 13:52:46] WRITE request: file=hi.txt sentence=1 user=santy
+[2025-11-18 15:46:11] Registered with NM, ID=1
+[2025-11-18 15:47:45] CREATE request: file=dreg. owner=alice
+[2025-11-18 15:47:45] CREATE success: file=dreg. owner=alice
+[2025-11-18 15:52:00] CREATE request: file=wfwf.txt owner=alice
+[2025-11-18 15:52:00] CREATE success: file=wfwf.txt owner=alice
+[2025-11-18 15:52:10] CREATE request: file=feww.txt owner=alice
+[2025-11-18 15:52:10] CREATE success: file=feww.txt owner=alice
+[2025-11-18 15:59:35] CREATE request: file=10.txt owner=alice
+[2025-11-18 15:59:35] CREATE success: file=10.txt owner=alice
+[2025-11-18 15:59:45] WRITE request: file=10.txt sentence=0 user=alice
+[2025-11-18 15:59:59] READ request: file=10.txt user=
+[2025-11-18 16:00:23] READ request: file=10.txt user=
+[2025-11-18 16:15:31] Registered with NM, ID=1
+[2025-11-18 16:16:15] CREATE request: file=11.txt owner=alice
+[2025-11-18 16:16:15] CREATE success: file=11.txt owner=alice
+[2025-11-18 16:16:26] WRITE request: file=11.txt sentence=0 user=alice
+[2025-11-18 16:16:54] READ request: file=11.txt user=
+[2025-11-18 16:18:21] CREATE request: file=12.txt owner=alice
+[2025-11-18 16:18:21] CREATE success: file=12.txt owner=alice
+[2025-11-18 16:18:46] WRITE request: file=12.txt sentence=0 user=alice
+[2025-11-18 16:18:58] READ request: file=12.txt user=
+[2025-11-18 16:19:10] READ request: file=12.txt user=

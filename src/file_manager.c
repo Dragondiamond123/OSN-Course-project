@@ -63,6 +63,11 @@ int parse_sentences(const char* content, char*** sentences) {
             
             (*sentences)[count++] = strdup(buffer);
             buf_idx = 0;
+            
+            // Skip whitespace after delimiter
+            while (content[i + 1] == ' ' || content[i + 1] == '\t' || content[i + 1] == '\n') {
+                i++;
+            }
         }
     }
     
@@ -126,34 +131,60 @@ char* apply_word_update(const char* sentence, int word_index, const char* new_co
     LOG_DEBUG("apply_word_update: sentence='%s', word_index=%d, word_count=%d, new_content='%s'", 
               sentence ? sentence : "(null)", word_index, word_count, new_content);
     
-    // word_index is 1-based: 1 = first word, 2 = second word, etc.
-    // word_index can be 1..word_count+1 (word_count+1 means append)
+    // Extract sentence delimiter from last word if present
+    char sentence_delim = '\0';
+    if (word_count > 0) {
+        char* last_word = words[word_count - 1];
+        int len = strlen(last_word);
+        if (len > 0 && is_sentence_delimiter(last_word[len - 1])) {
+            sentence_delim = last_word[len - 1];
+            last_word[len - 1] = '\0';  // Remove delimiter temporarily
+        }
+    }
+    
+    // word_index is 1-based and represents the position/gap where to insert
+    // Position 1 = before first word, Position 2 = after first word, etc.
+    // word_index can be 1..word_count+1 (word_count+1 means append at end)
     if (word_index < 1 || word_index > word_count + 1) {
-        LOG_ERROR("Invalid word_index: %d (word_count=%d)", word_index, word_count);
+        LOG_ERROR("Invalid word_index: %d (word_count=%d, valid range: 1-%d)", 
+                  word_index, word_count, word_count + 1);
         free_words(words, word_count);
         return NULL;
     }
     
-    // Build result
+    // Build result: insert at position word_index
+    // Position N means insert at the Nth gap: 1=before all, 2=after word1, 3=after word2, etc.
     char* result = (char*)malloc(MAX_SENTENCE_LEN);
     result[0] = '\0';
     
-    for (int i = 0; i < word_count; i++) {
-        // Insert new word before position (i+1) if word_index matches
-        if (i + 1 == word_index) {
-            strcat(result, new_content);
-            strcat(result, " ");
-        }
+    int words_added = 0;
+    
+    // Add words before insertion point
+    for (int i = 0; i < word_index - 1 && i < word_count; i++) {
+        if (words_added > 0) strcat(result, " ");
         strcat(result, words[i]);
-        if (i < word_count - 1) {
+        words_added++;
+    }
+    
+    // Insert new content
+    if (words_added > 0 && strlen(new_content) > 0) strcat(result, " ");
+    strcat(result, new_content);
+    words_added++;
+    
+    // Add remaining words after insertion point
+    for (int i = word_index - 1; i < word_count; i++) {
+        if (strlen(words[i]) > 0) {  // Skip if word is now empty (delimiter was removed)
             strcat(result, " ");
+            strcat(result, words[i]);
+            words_added++;
         }
     }
     
-    // Handle append case (word_index == word_count + 1)
-    if (word_index == word_count + 1) {
-        if (word_count > 0) strcat(result, " ");
-        strcat(result, new_content);
+    // Add sentence delimiter back at the end if there was one
+    if (sentence_delim != '\0') {
+        int len = strlen(result);
+        result[len] = sentence_delim;
+        result[len + 1] = '\0';
     }
     
     LOG_DEBUG("apply_word_update result: '%s'", result);
@@ -269,34 +300,35 @@ char* file_read(FileManager* fm, const char* filename) {
     
     pthread_mutex_lock(&fm->lock);
     
-    FileEntry* entry = find_file(fm, filename);
-    if (!entry) {
-        // Try loading from disk
-        char path[MAX_PATH_LEN];
-        get_file_path(fm, filename, path);
-        
-        FILE* fp = fopen(path, "r");
-        if (!fp) {
-            pthread_mutex_unlock(&fm->lock);
-            return NULL;
-        }
-        
-        fseek(fp, 0, SEEK_END);
-        long size = ftell(fp);
-        fseek(fp, 0, SEEK_SET);
-        
-        char* content = (char*)malloc(size + 1);
-        fread(content, 1, size, fp);
-        content[size] = '\0';
-        fclose(fp);
-        
+    // Always check if file exists on disk first
+    char path[MAX_PATH_LEN];
+    get_file_path(fm, filename, path);
+    
+    FILE* fp = fopen(path, "r");
+    if (!fp) {
+        // File doesn't exist on disk
         pthread_mutex_unlock(&fm->lock);
-        return content;
+        return NULL;
     }
     
-    pthread_rwlock_rdlock(&entry->rwlock);
-    char* content = strdup(entry->content);
-    pthread_rwlock_unlock(&entry->rwlock);
+    // File exists on disk, read it
+    fseek(fp, 0, SEEK_END);
+    long size = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+    
+    char* content = (char*)malloc(size + 1);
+    fread(content, 1, size, fp);
+    content[size] = '\0';
+    fclose(fp);
+    
+    // Update memory cache if entry exists
+    FileEntry* entry = find_file(fm, filename);
+    if (entry) {
+        pthread_rwlock_wrlock(&entry->rwlock);
+        free(entry->content);
+        entry->content = strdup(content);
+        pthread_rwlock_unlock(&entry->rwlock);
+    }
     
     pthread_mutex_unlock(&fm->lock);
     return content;

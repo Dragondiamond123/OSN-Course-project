@@ -453,6 +453,18 @@ void handle_ss_registration(int ss_fd, Message* msg) {
 
     pthread_mutex_unlock(&ns.ss_lock);
     
+    // Update metadata for all files from this storage server
+    if (ss->file_count > 0) {
+        pthread_mutex_lock(&ns.metadata_lock);
+        for (int i = 0; i < ss->file_count; i++) {
+            FileMetadata* meta = get_file_metadata(ss->file_list[i]);
+            if (meta) {
+                meta->ss_id = ss->id;
+            }
+        }
+        pthread_mutex_unlock(&ns.metadata_lock);
+    }
+    
     // Send acknowledgment with assigned ID
     Message response;
     init_message(&response);
@@ -504,8 +516,8 @@ void handle_client_registration(int client_fd, Message* msg) {
 
 // Handle CREATE file request
 void handle_create_file(int client_fd, Message* msg) {
-    LOG_INFO("CREATE request: file=%s, user=%s", msg->filename, msg->username);
-    log_to_file("CREATE file=%s user=%s", msg->filename, msg->username);
+    LOG_INFO("CREATE request from %s@%s:%d for file=%s", msg->username, msg->client_ip, msg->client_port, msg->filename);
+    log_to_file("CREATE request: file=%s user=%s from %s:%d", msg->filename, msg->username, msg->client_ip, msg->client_port);
     
     Message response;
     init_message(&response);
@@ -551,18 +563,18 @@ void handle_create_file(int client_fd, Message* msg) {
     trie_insert(ns.file_index, msg->filename, metadata);
     
     pthread_mutex_unlock(&ns.metadata_lock);
-    LOG_DEBUG("Released metadata_lock");
     
     // Persist metadata
     save_metadata_to_disk();
     
-    LOG_INFO("File created successfully: %s", msg->filename);
+    LOG_INFO("File created successfully: %s by %s, assigned to SS%d@%s:%d", 
+             msg->filename, msg->username, ss->id, ss->ip, ss->client_port);
     response.error_code = SUCCESS;
     snprintf(response.data, MAX_CONTENT_LEN, "File created: %s", msg->filename);
     
-    LOG_DEBUG("About to send response to client");
     send_message(client_fd, &response);
-    LOG_DEBUG("Response sent to client");
+    LOG_INFO("Sent SUCCESS response to %s@%s:%d for CREATE %s", 
+             msg->username, msg->client_ip, msg->client_port, msg->filename);
 }
 
 // Handle VIEW files request
@@ -623,8 +635,8 @@ void handle_view_files(int client_fd, Message* msg) {
 
 // Handle READ file request - return SS info
 void handle_read_file(int client_fd, Message* msg) {
-    LOG_INFO("READ request: file=%s, user=%s", msg->filename, msg->username);
-    log_to_file("READ file=%s user=%s", msg->filename, msg->username);
+    LOG_INFO("READ request from %s@%s:%d for file=%s", msg->username, msg->client_ip, msg->client_port, msg->filename);
+    log_to_file("READ request: file=%s user=%s from %s:%d", msg->filename, msg->username, msg->client_ip, msg->client_port);
     
     Message response;
     init_message(&response);
@@ -665,6 +677,9 @@ void handle_read_file(int client_fd, Message* msg) {
     response.client_port = ss->client_port;
     send_message(client_fd, &response);
     
+    LOG_INFO("Directed %s@%s:%d to SS%d@%s:%d for READ %s", 
+             msg->username, msg->client_ip, msg->client_port, ss->id, ss->ip, ss->client_port, msg->filename);
+    
     // Update metadata
     metadata->last_accessed = time(NULL);
     strncpy(metadata->last_accessed_by, msg->username, MAX_USERNAME_LEN - 1);
@@ -675,8 +690,10 @@ void handle_read_file(int client_fd, Message* msg) {
 
 // Handle WRITE file request - return SS info (requires WRITE access)
 void handle_write_file(int client_fd, Message* msg) {
-    LOG_INFO("WRITE route request: file=%s, user=%s", msg->filename, msg->username);
-    log_to_file("WRITE_ROUTE file=%s user=%s", msg->filename, msg->username);
+    LOG_INFO("WRITE request from %s@%s:%d for file=%s, sentence=%d", 
+             msg->username, msg->client_ip, msg->client_port, msg->filename, msg->sentence_num);
+    log_to_file("WRITE request: file=%s sentence=%d user=%s from %s:%d", 
+                msg->filename, msg->sentence_num, msg->username, msg->client_ip, msg->client_port);
 
     Message response;
     init_message(&response);
@@ -709,6 +726,10 @@ void handle_write_file(int client_fd, Message* msg) {
     strncpy(response.client_ip, ss->ip, INET_ADDRSTRLEN - 1);
     response.client_port = ss->client_port;
     send_message(client_fd, &response);
+    
+    LOG_INFO("Directed %s@%s:%d to SS%d@%s:%d for WRITE %s (sentence %d)", 
+             msg->username, msg->client_ip, msg->client_port, ss->id, ss->ip, ss->client_port, 
+             msg->filename, msg->sentence_num);
 }
 
 // Handle DELETE file request
@@ -1056,9 +1077,8 @@ void* handle_client(void* arg) {
             
             // Handle SS messages
             if (msg.type == MSG_UPDATE_METADATA) {
-                LOG_INFO("Handling metadata update message for file: %s", msg.filename);
-                LOG_DEBUG("Received metadata update: file=%s, size=%d, words=%d, chars=%d",
-                         msg.filename, msg.data_len, msg.word_index, msg.sentence_num);
+                LOG_INFO("Received metadata update from SS for file=%s (size=%d, words=%d, chars=%d, user=%s)",
+                         msg.filename, msg.data_len, msg.word_index, msg.sentence_num, msg.username);
                 
                 pthread_mutex_lock(&ns.metadata_lock);
                 FileMetadata* metadata = get_file_metadata(msg.filename);
@@ -1069,8 +1089,9 @@ void* handle_client(void* arg) {
                     metadata->last_modified = time(NULL);
                     strncpy(metadata->last_accessed_by, msg.username, MAX_USERNAME_LEN - 1);
                     metadata->last_accessed = time(NULL);
-                    LOG_DEBUG("Updated metadata for %s: size=%ld, words=%d, chars=%d",
-                             msg.filename, metadata->size, metadata->word_count, metadata->char_count);
+                    
+                    LOG_INFO("Updated metadata for %s: size=%ld bytes, words=%d, chars=%d, last_modified_by=%s",
+                             msg.filename, metadata->size, metadata->word_count, metadata->char_count, msg.username);
                     
                     pthread_mutex_unlock(&ns.metadata_lock);
                     // Persist metadata
@@ -1162,6 +1183,8 @@ void signal_handler(int signum) {
     if (signum == SIGINT || signum == SIGTERM) {
         LOG_INFO("Shutting down Name Server...");
         ns.running = 0;
+        // Force exit after brief cleanup
+        exit(0);
     }
 }
 

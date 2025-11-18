@@ -2,6 +2,7 @@
 #include "../include/protocol.h"
 #include <signal.h>
 #include <ctype.h>
+#include <sys/time.h>
 
 // Client State
 typedef struct {
@@ -13,6 +14,34 @@ typedef struct {
 } Client;
 
 Client client;
+
+// Helper function to strip quotes and validate .txt extension
+char* sanitize_filename(char* filename) {
+    if (!filename) return NULL;
+    
+    static char sanitized[MAX_FILENAME_LEN];
+    char* start = filename;
+    char* end = filename + strlen(filename) - 1;
+    
+    // Strip leading quotes
+    while (*start == '"' || *start == '\'') start++;
+    
+    // Strip trailing quotes
+    while (end > start && (*end == '"' || *end == '\'')) end--;
+    
+    // Copy the content without quotes
+    int len = end - start + 1;
+    if (len >= MAX_FILENAME_LEN) len = MAX_FILENAME_LEN - 1;
+    strncpy(sanitized, start, len);
+    sanitized[len] = '\0';
+    
+    // Check if it ends with .txt - if not, return NULL (reject the filename)
+    if (len < 4 || strcmp(sanitized + len - 4, ".txt") != 0) {
+        return NULL;  // Filename must have .txt extension
+    }
+    
+    return sanitized;
+}
 
 // Function declarations
 void print_help();
@@ -166,7 +195,14 @@ void cmd_view(char* args) {
 // CREATE command
 void cmd_create(char* filename) {
     if (!filename) {
-        printf("Usage: CREATE <filename>\n");
+        printf("Usage: CREATE <filename.txt>\n");
+        return;
+    }
+    
+    // Sanitize filename - strips quotes and validates .txt extension
+    filename = sanitize_filename(filename);
+    if (!filename) {
+        printf("Error: Filename must end with .txt extension\n");
         return;
     }
     
@@ -225,17 +261,28 @@ void cmd_read(char* filename) {
         return;
     }
     
+    // Set socket timeout
+    struct timeval tv;
+    tv.tv_sec = 10;  // 10 second timeout for read operations
+    tv.tv_usec = 0;
+    setsockopt(ss_fd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
+    
     // Send read request to SS
     Message read_msg;
     init_message(&read_msg);
     read_msg.type = MSG_READ_FILE;
     strncpy(read_msg.filename, filename, MAX_FILENAME_LEN - 1);
-    send_message(ss_fd, &read_msg);
+    
+    if (send_message(ss_fd, &read_msg) < 0) {
+        printf("Error: Failed to send read request\n");
+        close(ss_fd);
+        return;
+    }
     
     // Receive content
     Message content_msg;
     if (receive_message(ss_fd, &content_msg) < 0) {
-        printf("Error: Failed to receive file content\n");
+        printf("Error: Storage server disconnected or timed out\n");
         close(ss_fd);
         return;
     }
@@ -255,7 +302,11 @@ void cmd_write(char* filename, int sentence_num) {
         printf("Usage: WRITE <filename> <sentence_number>\n");
         return;
     }
-    
+    const char *dot = strrchr(filename, '.');
+    if (!dot || strcmp(dot, ".txt") != 0) {
+        printf("Error: Only .txt files are allowed (example: file.txt)\n");
+        return;
+    }
     // Request SS info from NM
     Message msg;
     init_message(&msg);
@@ -284,6 +335,12 @@ void cmd_write(char* filename, int sentence_num) {
         return;
     }
     
+    // Set socket timeout
+    struct timeval tv;
+    tv.tv_sec = 30;  // 30 second timeout for write operations (user input time)
+    tv.tv_usec = 0;
+    setsockopt(ss_fd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
+    
     // Send write request
     Message write_msg;
     init_message(&write_msg);
@@ -291,13 +348,23 @@ void cmd_write(char* filename, int sentence_num) {
     strncpy(write_msg.filename, filename, MAX_FILENAME_LEN - 1);
     strncpy(write_msg.username, client.username, MAX_USERNAME_LEN - 1);
     write_msg.sentence_num = sentence_num;
-    send_message(ss_fd, &write_msg);
+    
+    if (send_message(ss_fd, &write_msg) < 0) {
+        printf("Error: Failed to send write request\n");
+        close(ss_fd);
+        return;
+    }
     
     // Wait for lock acknowledgment
     Message ack;
-    if (receive_message(ss_fd, &ack) < 0 || ack.error_code != SUCCESS) {
-        printf("Error: %s\n", ack.error_code != SUCCESS ? 
-               get_error_string(ack.error_code) : "Failed to lock sentence");
+    if (receive_message(ss_fd, &ack) < 0) {
+        printf("Error: Storage server disconnected while waiting for lock\n");
+        close(ss_fd);
+        return;
+    }
+    
+    if (ack.error_code != SUCCESS) {
+        printf("Error: %s\n", get_error_string(ack.error_code));
         close(ss_fd);
         return;
     }
@@ -396,13 +463,26 @@ void cmd_stream(char* filename) {
     init_message(&stream_msg);
     stream_msg.type = MSG_STREAM_FILE;
     strncpy(stream_msg.filename, filename, MAX_FILENAME_LEN - 1);
-    send_message(ss_fd, &stream_msg);
+    
+    if (send_message(ss_fd, &stream_msg) < 0) {
+        printf("Error: Failed to send stream request to Storage Server\n");
+        close(ss_fd);
+        return;
+    }
+    
+    // Set socket timeout to prevent hanging if SS disconnects
+    struct timeval tv;
+    tv.tv_sec = 2;  // 5 second timeout
+    tv.tv_usec = 0;
+    setsockopt(ss_fd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof tv);
     
     // Receive and display words
     while (1) {
         Message word_msg;
-        if (receive_message(ss_fd, &word_msg) < 0) {
-            printf("\nError: Storage server disconnected\n");
+        int recv_result = receive_message(ss_fd, &word_msg);
+        
+        if (recv_result < 0) {
+            printf("\n[Stream interrupted: Storage server disconnected or timed out]\n");
             break;
         }
         
@@ -528,6 +608,13 @@ void cmd_info(char* filename) {
         return;
     }
     
+    // Sanitize filename
+    filename = sanitize_filename(filename);
+    if (!filename) {
+        printf("Error: Filename must end with .txt extension\n");
+        return;
+    }
+    
     Message msg;
     init_message(&msg);
     msg.type = MSG_INFO_FILE;
@@ -622,6 +709,13 @@ void cmd_rem_access(char* filename, char* username) {
         return;
     }
     
+    // Sanitize filename
+    filename = sanitize_filename(filename);
+    if (!filename) {
+        printf("Error: Filename must end with .txt extension\n");
+        return;
+    }
+    
     Message msg;
     init_message(&msg);
     msg.type = MSG_REM_ACCESS;
@@ -648,6 +742,13 @@ void cmd_rem_access(char* filename, char* username) {
 void cmd_exec(char* filename) {
     if (!filename) {
         printf("Usage: EXEC <filename>\n");
+        return;
+    }
+    
+    // Sanitize filename
+    filename = sanitize_filename(filename);
+    if (!filename) {
+        printf("Error: Filename must end with .txt extension\n");
         return;
     }
     
@@ -708,33 +809,137 @@ void cmd_exec(char* filename) {
         return;
     }
     
-    // Execute each line as a shell command
+    // Execute each sentence as a shell command
+    // For EXEC, treat newlines as sentence separators too, and only treat .!? as
+    // delimiters if followed by space/newline (to handle paths like .., file.txt, etc.)
     char* content = content_response.data;
-    char* saveptr = NULL;
-    char* line = strtok_r(content, "\n", &saveptr);
     
     printf("\n=== Executing Commands ===\n");
-    while (line) {
-        // Trim whitespace
-        while (*line == ' ' || *line == '\t') line++;
-        if (*line == '\0') {
-            line = strtok_r(NULL, "\n", &saveptr);
+    
+    char sentence_buffer[MAX_CONTENT_LEN];
+    int buf_idx = 0;
+    
+    for (int i = 0; content[i] != '\0'; i++) {
+        char ch = content[i];
+        
+        // Check for newline as sentence separator
+        if (ch == '\n') {
+            if (buf_idx > 0) {
+                sentence_buffer[buf_idx] = '\0';
+                
+                // Trim whitespace
+                char* cmd = sentence_buffer;
+                while (*cmd == ' ' || *cmd == '\t') cmd++;
+                int len = strlen(cmd);
+                while (len > 0 && (cmd[len-1] == ' ' || cmd[len-1] == '\t')) {
+                    cmd[len-1] = '\0';
+                    len--;
+                }
+                
+                if (len > 0) {
+                    printf("\n$ %s\n", cmd);
+                    FILE* pipe = popen(cmd, "r");
+                    if (pipe) {
+                        char buffer[256];
+                        while (fgets(buffer, sizeof(buffer), pipe) != NULL) {
+                            printf("%s", buffer);
+                        }
+                        pclose(pipe);
+                    } else {
+                        printf("[Command execution failed]\n");
+                    }
+                }
+                buf_idx = 0;
+            }
             continue;
         }
         
-        printf("\n$ %s\n", line);
-        FILE* pipe = popen(line, "r");
-        if (pipe) {
-            char buffer[256];
-            while (fgets(buffer, sizeof(buffer), pipe) != NULL) {
-                printf("%s", buffer);
-            }
-            pclose(pipe);
-        } else {
-            printf("[Command execution failed]\n");
+        sentence_buffer[buf_idx++] = ch;
+        
+        // Check if this is .!? - BUT special case for .. (don't split on ..)
+        if (ch == '.' && content[i+1] == '.') {
+            // This is .., add the second dot too and skip delimiter check
+            sentence_buffer[buf_idx++] = '.';
+            i++;  // Skip the next dot since we already processed it
+            continue;
         }
         
-        line = strtok_r(NULL, "\n", &saveptr);
+        // Check if this is a delimiter followed by appropriate character  
+        if ((ch == '.' || ch == '!' || ch == '?')) {
+            char next = content[i+1];
+            
+            if (next == '\0' || next == ' ' || next == '\t' || next == '\n') {
+                
+                sentence_buffer[buf_idx] = '\0';
+                
+                // Trim whitespace
+                char* cmd = sentence_buffer;
+                while (*cmd == ' ' || *cmd == '\t' || *cmd == '\n') cmd++;
+                
+                // Remove delimiter from end
+                int len = strlen(cmd);
+                if (len > 0 && (cmd[len-1] == '.' || cmd[len-1] == '!' || cmd[len-1] == '?')) {
+                    cmd[len-1] = '\0';
+                    len--;
+                }
+                
+                // Trim trailing whitespace
+                while (len > 0 && (cmd[len-1] == ' ' || cmd[len-1] == '\t' || cmd[len-1] == '\n')) {
+                    cmd[len-1] = '\0';
+                    len--;
+                }
+                
+                if (len > 0) {
+                    printf("\n$ %s\n", cmd);
+                    FILE* pipe = popen(cmd, "r");
+                    if (pipe) {
+                        char buffer[256];
+                        while (fgets(buffer, sizeof(buffer), pipe) != NULL) {
+                            printf("%s", buffer);
+                        }
+                        pclose(pipe);
+                    } else {
+                        printf("[Command execution failed]\n");
+                    }
+                }
+                
+                buf_idx = 0;
+                
+                // Skip whitespace after delimiter
+                while (content[i + 1] == ' ' || content[i + 1] == '\t' || content[i + 1] == '\n') {
+                    i++;
+                }
+            }
+        }
+    }
+    
+    // Handle remaining content without delimiter
+    if (buf_idx > 0) {
+        sentence_buffer[buf_idx] = '\0';
+        
+        // Trim whitespace
+        char* cmd = sentence_buffer;
+        while (*cmd == ' ' || *cmd == '\t' || *cmd == '\n') cmd++;
+        
+        int len = strlen(cmd);
+        while (len > 0 && (cmd[len-1] == ' ' || cmd[len-1] == '\t' || cmd[len-1] == '\n')) {
+            cmd[len-1] = '\0';
+            len--;
+        }
+        
+        if (len > 0) {
+            printf("\n$ %s\n", cmd);
+            FILE* pipe = popen(cmd, "r");
+            if (pipe) {
+                char buffer[256];
+                while (fgets(buffer, sizeof(buffer), pipe) != NULL) {
+                    printf("%s", buffer);
+                }
+                pclose(pipe);
+            } else {
+                printf("[Command execution failed]\n");
+            }
+        }
     }
     printf("\n=== Execution Complete ===\n\n");
 }
@@ -755,7 +960,7 @@ void print_help() {
     printf("REMACCESS <file> <user>  - Remove access\n");
     printf("EXEC <filename>          - Execute file as commands\n");
     printf("HELP                     - Show this help\n");
-    printf("EXIT                     - Exit client\n");
+    printf("EXIT or QUIT             - Exit client\n");
     printf("==========================\n\n");
 }
 
@@ -764,8 +969,7 @@ void handle_command(char* command) {
     char* cmd = strtok(command, " \t\n");
     if (!cmd) return;
     
-    // Convert to uppercase for comparison
-    for (char* p = cmd; *p; p++) *p = toupper(*p);
+    // Commands are case-sensitive - only uppercase commands are valid
     
     if (strcmp(cmd, "VIEW") == 0) {
         char* args = strtok(NULL, "\n");
@@ -811,6 +1015,8 @@ void handle_command(char* command) {
     } else if (strcmp(cmd, "HELP") == 0) {
         print_help();
     } else if (strcmp(cmd, "EXIT") == 0) {
+        client.running = 0;
+    } else if (strcmp(cmd, "QUIT") == 0) {
         client.running = 0;
     } else {
         printf("Unknown command: %s\n", cmd);
