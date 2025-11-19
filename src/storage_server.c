@@ -394,7 +394,7 @@ void handle_write_request(int client_fd, Message* msg) {
         // Apply update to selected sentence
         // Convert 1-based word index to 0-based insert position logic
         int widx = update_msg.word_index; // expect 1..words+1
-        if (widx < 1) widx = 1;
+        
         char* updated = apply_word_update(sentences[active_sentence], widx, update_msg.data);
         if (!updated) {
             init_message(&response); response.type = MSG_ERROR; response.error_code = ERR_INVALID_INDEX;
